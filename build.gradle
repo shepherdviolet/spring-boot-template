@@ -55,7 +55,6 @@ buildscript {
         // Plugins
         classpath "org.springframework.boot:spring-boot-gradle-plugin:$version_spring_boot"
         classpath "com.bmuschko:gradle-docker-plugin:$version_docker"// Docker
-//        classpath "gradle.plugin.com.thinkimi.gradle:mybatis-generator-plugin:2.4.1"// Mybatis Generator
     }
 
 }

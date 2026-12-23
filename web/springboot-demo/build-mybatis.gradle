@@ -1,30 +1,34 @@
 
 /*
  * MyBatis Generator 示例, 默认禁用, 需开启:
- * 1.build.gradle中将注释解除: classpath "gradle.plugin.com.thinkimi.gradle:mybatis-generator-plugin:2.4.1"
- * 2.web/springboot-demo/build.gradle中将注释解除: apply from: "build-mybatis.gradle"
- * 3.修改本脚本配置, 注意修改XML路径, 选择驱动依赖
- * 4.在子工程的generatorConfig.xml中修改配置, 注意修改连接信息/生成路径...
+ * 1.web/springboot-demo/build.gradle中将注释解除: apply from: "build-mybatis.gradle"
+ * 2.修改本脚本配置, 注意修改XML路径, 选择驱动依赖
+ * 3.在子工程的generatorConfig.xml中修改配置, 注意修改连接信息/生成路径...
  *
  * 生成:
  * 1.执行mbGenerator任务
+ *
+ * 注意: 原 com.thinkimi.gradle:mybatis-generator-plugin 插件已无维护且不兼容 Gradle 8.14
+ * (报 Convention/MapProperty 或任务属性注解校验错误), 因此改为 JavaExec 直接调用 mybatis-generator-core。
  */
-
-apply plugin: "com.thinkimi.gradle.MybatisGenerator"
 
 configurations {
     mybatisGenerator
 }
 
-mybatisGenerator {
-    configFile = "$project.PROJECT_GROUP/$project.name/src/main/resources/config/demo/mybatis/gen/generatorConfig.xml"
-    verbose = true
+dependencies {
+    mybatisGenerator 'org.mybatis.generator:mybatis-generator-core:2.0.0'
+    mybatisGenerator "com.oracle.database.jdbc:ojdbc11:$version_oracle"
+//    mybatisGenerator "com.mysql:mysql-connector-j:$version_mysql8"
+//    mybatisGenerator 'org.postgresql:postgresql:42.7.15'
+}
 
-    // optional, here is the override dependencies for the plugin or you can add other database dependencies.
-    dependencies {
-        mybatisGenerator 'org.mybatis.generator:mybatis-generator-core:2.0.0'
-        mybatisGenerator "com.oracle.database.jdbc:ojdbc11:$version_oracle"
-//        mybatisGenerator "com.mysql:mysql-connector-j:$version_mysql8"
-//        mybatisGenerator 'org.postgresql:postgresql:42.7.15'
-    }
+tasks.register('mbGenerator', JavaExec) {
+    group = 'build'
+    description = 'Mybatis Generator Task'
+    classpath = configurations.mybatisGenerator
+    mainClass = 'org.mybatis.generator.api.ShellRunner'
+    // generatorConfig.xml 中的 targetProject 使用 ${user.dir}/web/springboot-demo/..., 因此工作目录设为工程根目录
+    workingDir = rootProject.projectDir
+    args '-configfile', "${project.projectDir}/src/main/resources/config/demo/mybatis/gen/generatorConfig.xml", '-overwrite'
 }

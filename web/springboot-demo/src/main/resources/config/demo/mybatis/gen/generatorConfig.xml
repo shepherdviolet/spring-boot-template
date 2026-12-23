@@ -53,10 +53,10 @@
         </javaTypeResolver>
 
         <!-- TODO Model生成路径 -->
-        <javaModelGenerator targetProject="${user.dir}/web/springboot-demo/src/main/java"
+        <modelGenerator targetProject="${user.dir}/web/springboot-demo/src/main/java"
                             targetPackage="com.github.shepherdviolet.webdemo.demo.mybatis.entity">
             <property name="enableSubPackages" value="true"/>
-        </javaModelGenerator>
+        </modelGenerator>
 
         <!-- TODO Mapper生成路径 -->
         <sqlMapGenerator targetProject="${user.dir}/web/springboot-demo/src/main/resources"
@@ -65,11 +65,11 @@
         </sqlMapGenerator>
 
         <!-- TODO DAO生成路径 -->
-        <javaClientGenerator type="XMLMAPPER"
+        <clientGenerator type="XMLMAPPER"
                              targetProject="${user.dir}/web/springboot-demo/src/main/java"
                              targetPackage="com.github.shepherdviolet.webdemo.demo.mybatis.dao">
             <property name="enableSubPackages" value="true"/>
-        </javaClientGenerator>
+        </clientGenerator>
 
 
         <!-- +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ -->
