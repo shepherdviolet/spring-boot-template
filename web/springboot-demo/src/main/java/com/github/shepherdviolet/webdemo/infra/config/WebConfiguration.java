@@ -4,6 +4,7 @@ import com.github.shepherdviolet.glacimon.java.collections.LambdaBuildable;
 import com.github.shepherdviolet.webdemo.infra.web.EnhancedCharacterEncodingFilter;
 import org.apache.tomcat.util.descriptor.web.SecurityCollection;
 import org.apache.tomcat.util.descriptor.web.SecurityConstraint;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnClass;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.boot.servlet.autoconfigure.ServletEncodingProperties;
@@ -20,43 +21,52 @@ import org.springframework.web.filter.CharacterEncodingFilter;
 public class WebConfiguration implements LambdaBuildable {
 
     /**
-     * Tomcat调优
+     * Tomcat调优 (仅使用Tomcat容器时生效; 切换Jetty等其它容器时自动跳过)
      */
-    @Bean
-    public WebServerFactoryCustomizer<TomcatServletWebServerFactory> webServerFactoryCustomizer() {
-        return factory -> {
-            //[安全]禁用不安全的HTTP方法, 测试:curl -v -X TRACE http://localhost:8000/
-            factory.addContextCustomizers(context -> {
-                context.addConstraint(buildObject(() -> {
-                    SecurityConstraint securityConstraint = new SecurityConstraint();
-                    securityConstraint.setUserConstraint("CONFIDENTIAL");
-                    securityConstraint.addCollection(buildObject(() -> {
-                        SecurityCollection securities = new SecurityCollection();
-                        securities.addPattern("/*");
-                        securities.addMethod("TRACE");
-                        securities.addMethod("HEAD");
-                        securities.addMethod("DELETE");
-                        securities.addMethod("SEARCH");
-                        securities.addMethod("PROPFIND");
-                        securities.addMethod("COPY");
-                        securities.addMethod("OPTIONS"); // CORS 跨域有用
-                        securities.addMethod("PUT");
-                        return securities;
+    @Configuration(proxyBeanMethods = false)
+    @ConditionalOnClass(name = "org.springframework.boot.tomcat.servlet.TomcatServletWebServerFactory")
+    static class TomcatConfiguration implements LambdaBuildable {
+
+        /**
+         * Tomcat调优
+         */
+        @Bean
+        public WebServerFactoryCustomizer<TomcatServletWebServerFactory> webServerFactoryCustomizer() {
+            return factory -> {
+                //[安全]禁用不安全的HTTP方法, 测试:curl -v -X TRACE http://localhost:8000/
+                factory.addContextCustomizers(context -> {
+                    context.addConstraint(buildObject(() -> {
+                        SecurityConstraint securityConstraint = new SecurityConstraint();
+                        securityConstraint.setUserConstraint("CONFIDENTIAL");
+                        securityConstraint.addCollection(buildObject(() -> {
+                            SecurityCollection securities = new SecurityCollection();
+                            securities.addPattern("/*");
+                            securities.addMethod("TRACE");
+                            securities.addMethod("HEAD");
+                            securities.addMethod("DELETE");
+                            securities.addMethod("SEARCH");
+                            securities.addMethod("PROPFIND");
+                            securities.addMethod("COPY");
+                            securities.addMethod("OPTIONS"); // CORS 跨域有用
+                            securities.addMethod("PUT");
+                            return securities;
+                        }));
+                        return securityConstraint;
                     }));
-                    return securityConstraint;
-                }));
-            });
-            //调整连接参数
-            factory.addConnectorCustomizers(connector -> {
-                connector.setProperty("acceptorThreadCount", "2");
-                connector.setProperty("connectionTimeout", "30000");
-                connector.setProperty("asyncTimeout", "30000");
-                connector.setProperty("enableLookups", "false");
-                connector.setProperty("compression", "on");
-                connector.setProperty("compressionMinSize", "2048");
-                connector.setProperty("redirectPort", "8443");
-            });
-        };
+                });
+                //调整连接参数
+                factory.addConnectorCustomizers(connector -> {
+                    connector.setProperty("acceptorThreadCount", "2");
+                    connector.setProperty("connectionTimeout", "30000");
+                    connector.setProperty("asyncTimeout", "30000");
+                    connector.setProperty("enableLookups", "false");
+                    connector.setProperty("compression", "on");
+                    connector.setProperty("compressionMinSize", "2048");
+                    connector.setProperty("redirectPort", "8443");
+                });
+            };
+        }
+
     }
 
     /**

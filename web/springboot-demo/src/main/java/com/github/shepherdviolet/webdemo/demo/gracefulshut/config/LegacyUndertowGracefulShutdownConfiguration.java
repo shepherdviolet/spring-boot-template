@@ -1,3 +1,5 @@
+// 注意: Spring Boot 4 已移除 Undertow 容器支持, 本示例仅保留作历史参考(保持注释);
+// Tomcat 容器请直接解锁 application-win.yaml 中的 server.shutdown: graceful 使用原生优雅停机(已验证可用)
 //package com.github.shepherdviolet.webdemo.demo.gracefulshut.config;
 //
 //import org.springframework.beans.factory.ObjectProvider;

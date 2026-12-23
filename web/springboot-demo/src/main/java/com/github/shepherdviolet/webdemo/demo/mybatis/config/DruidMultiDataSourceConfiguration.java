@@ -1,6 +1,14 @@
 package com.github.shepherdviolet.webdemo.demo.mybatis.config;
 
 import org.springframework.context.annotation.Configuration;
+// 启用本示例时, 一并解开下面这些import以及类中Bean代码的注释 (依赖: com.alibaba:druid-spring-boot-4-starter)
+//import com.alibaba.druid.spring.boot4.autoconfigure.DruidDataSourceBuilder;
+//import com.github.shepherdviolet.glacimon.spring.helper.data.datasource.DynamicDataSource;
+//import org.springframework.boot.context.properties.ConfigurationProperties;
+//import org.springframework.context.annotation.Bean;
+//import org.springframework.context.annotation.Primary;
+//
+//import javax.sql.DataSource;
 
 /**
  * <p>Druid配置多数据源(推荐)</p>

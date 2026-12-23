@@ -5,7 +5,7 @@
 
 <generatorConfiguration>
     <!-- 加载配置文件 -->
-    <!-- <properties resource="${user.dir}/web/web-demo/src/main/resources/META-INF/config/jdbc.properties" /> -->
+    <!-- <properties resource="${user.dir}/web/springboot-demo/src/main/resources/META-INF/config/jdbc.properties" /> -->
     <!-- 如果项目的classpath中不存在jdbc驱动，则手动指定 -->
     <!-- <classPathEntry location="${user.home}/.m2/repository/com/oracle/ojdbc6/11.2.0.3/ojdbc6-11.2.0.3.jar" /> -->
 
@@ -53,20 +53,20 @@
         </javaTypeResolver>
 
         <!-- TODO Model生成路径 -->
-        <javaModelGenerator targetProject="${user.dir}/web/web-demo/src/main/java"
+        <javaModelGenerator targetProject="${user.dir}/web/springboot-demo/src/main/java"
                             targetPackage="com.github.shepherdviolet.webdemo.demo.mybatis.entity">
             <property name="enableSubPackages" value="true"/>
         </javaModelGenerator>
 
         <!-- TODO Mapper生成路径 -->
-        <sqlMapGenerator targetProject="${user.dir}/web/web-demo/src/main/resources"
+        <sqlMapGenerator targetProject="${user.dir}/web/springboot-demo/src/main/resources"
                          targetPackage="config.demo.mybatis.mapper">
             <property name="enableSubPackages" value="true"/>
         </sqlMapGenerator>
 
         <!-- TODO DAO生成路径 -->
         <javaClientGenerator type="XMLMAPPER"
-                             targetProject="${user.dir}/web/web-demo/src/main/java"
+                             targetProject="${user.dir}/web/springboot-demo/src/main/java"
                              targetPackage="com.github.shepherdviolet.webdemo.demo.mybatis.dao">
             <property name="enableSubPackages" value="true"/>
         </javaClientGenerator>

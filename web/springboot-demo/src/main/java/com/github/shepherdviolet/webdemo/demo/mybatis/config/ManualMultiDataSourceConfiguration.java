@@ -1,6 +1,15 @@
 package com.github.shepherdviolet.webdemo.demo.mybatis.config;
 
 import org.springframework.context.annotation.Configuration;
+// 启用本示例时, 一并解开下面这些import以及类中Bean代码的注释
+//import com.github.shepherdviolet.glacimon.spring.helper.data.datasource.DynamicDataSource;
+//import org.apache.tomcat.jdbc.pool.PoolProperties;
+//import org.springframework.context.annotation.Bean;
+//import org.springframework.context.annotation.Primary;
+//import org.springframework.jdbc.datasource.embedded.EmbeddedDatabaseBuilder;
+//import org.springframework.jdbc.datasource.embedded.EmbeddedDatabaseType;
+//
+//import javax.sql.DataSource;
 
 /**
  * <p>手动配置多数据源</p>

@@ -34,8 +34,11 @@ dependencies {
     //如果是非WEB项目, 注掉上面的spring-boot-starter-web改用下面的依赖, 删除Controller与其他web相关的代码即可
     //implementation "org.springframework.boot:spring-boot-starter:$version_spring_boot"
 
-    //Web container : 替换容器 (Spring Boot 4 已移除 Undertow 支持, 可选 Jetty; 替换时还要把 tomcat 的依赖排除掉)
+    //Web container : 替换容器 (Spring Boot 4 已移除 Undertow 支持, 可选 Jetty)
+    //切换Jetty: 将上面的 spring-boot-starter-web 排除 spring-boot-starter-tomcat, 并解开下面这行注释; WebConfiguration中的Tomcat调优会自动跳过
 //    implementation "org.springframework.boot:spring-boot-starter-jetty:$version_spring_boot"
+    //WebConfiguration中的Tomcat调优代码编译依赖(仅编译期, 运行时容器仍由 starter-web / starter-jetty 决定; 切换Jetty时保留它)
+    compileOnly "org.springframework.boot:spring-boot-starter-tomcat:$version_spring_boot"
 
     //Spring boot others
     implementation "org.springframework.boot:spring-boot-starter-aspectj:$version_spring_boot" //AOP (Boot4: spring-boot-starter-aop 更名为 spring-boot-starter-aspectj)
@@ -77,10 +80,10 @@ dependencies {
 //    implementation "org.apache.tomcat:tomcat-jdbc:$version_tomcat_jdbc"//tomcat连接池
     // [Datasource 6] Mysql 8 + Druid连接池
 //    implementation "com.mysql:mysql-connector-j:$version_mysql8"//mysql
-//    implementation ("com.alibaba:druid-spring-boot-3-starter:$version_druid_starter") {exclude group: "org.springframework.boot"}//druid连接池, https://github.com/alibaba/druid/tree/master/druid-spring-boot-starter/
+//    implementation ("com.alibaba:druid-spring-boot-4-starter:$version_druid_starter") {exclude group: "org.springframework.boot"}//druid连接池, https://github.com/alibaba/druid/tree/master/druid-spring-boot-starter/
     // [Datasource 7] 多数据源: Mysql 8 + Druid连接池, 参考DruidMultiDataSourceConfiguration
 //    implementation "com.mysql:mysql-connector-j:$version_mysql8"//mysql
-//    implementation ("com.alibaba:druid-spring-boot-3-starter:$version_druid_starter") {exclude group: "org.springframework.boot"}//druid连接池, https://github.com/alibaba/druid/tree/master/druid-spring-boot-starter/
+//    implementation ("com.alibaba:druid-spring-boot-4-starter:$version_druid_starter") {exclude group: "org.springframework.boot"}//druid连接池, https://github.com/alibaba/druid/tree/master/druid-spring-boot-starter/
 
     //Cache//////////////////////////////////////////////////////////////////////////////////////////////
 

@@ -1,8 +1,8 @@
 
 /*
  * MyBatis Generator 示例, 默认禁用, 需开启:
- * 1.build.gradle中将注释解除: classpath "gradle.plugin.com.thinkimi.gradle:mybatis-generator-plugin:2.1.2"
- * 2.web/web-demo/build.gradle中将注释解除: apply from: "build-mybatis.gradle"
+ * 1.build.gradle中将注释解除: classpath "gradle.plugin.com.thinkimi.gradle:mybatis-generator-plugin:2.4.1"
+ * 2.web/springboot-demo/build.gradle中将注释解除: apply from: "build-mybatis.gradle"
  * 3.修改本脚本配置, 注意修改XML路径, 选择驱动依赖
  * 4.在子工程的generatorConfig.xml中修改配置, 注意修改连接信息/生成路径...
  *

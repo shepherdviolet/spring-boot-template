@@ -1,4 +1,4 @@
---H2初始表
+-- H2初始表
 CREATE TABLE users (
 userid INT PRIMARY KEY auto_increment,
 username VARCHAR(255) NOT NULL,

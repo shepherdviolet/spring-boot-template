@@ -126,7 +126,7 @@ spring:
 #      validation-query: select 1 from dual
 #      test-while-idle: true
 #      test-on-borrow: true
-  ## [Datasource 6] Mysql 8 + com.alibaba:druid-spring-boot-starter (Do not exclude DataSourceAutoConfiguration!)
+  ## [Datasource 6] Mysql 8 + com.alibaba:druid-spring-boot-4-starter (Do not exclude DataSourceAutoConfiguration!)
 #  datasource:
 #    druid:
 #      driver-class-name: com.mysql.cj.jdbc.Driver
@@ -143,7 +143,7 @@ spring:
 #      test-while-idle: true
 #      time-between-eviction-runs-millis: 60000
 #      min-evictable-idle-time-millis: 180000
-  ## [Datasource 7] Multi-Datasource: Mysql 8 + com.alibaba:druid-spring-boot-starter (Do not exclude DataSourceAutoConfiguration!)
+  ## [Datasource 7] Multi-Datasource: Mysql 8 + com.alibaba:druid-spring-boot-4-starter (Do not exclude DataSourceAutoConfiguration!)
   ##               See --> DruidMultiDataSourceConfiguration
 #  datasource:
 #    druid:
