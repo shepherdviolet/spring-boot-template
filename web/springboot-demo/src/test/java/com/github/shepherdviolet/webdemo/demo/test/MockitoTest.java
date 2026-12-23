@@ -39,7 +39,7 @@ public class MockitoTest {
      */
     @BeforeEach // BeforeAll在所有Test方法前运行一次(方法必须是static!), BeforeEach在每个Test方法前运行
     public void before() {
-        MockitoAnnotations.initMocks(this);
+        MockitoAnnotations.openMocks(this);
     }
 
     /**

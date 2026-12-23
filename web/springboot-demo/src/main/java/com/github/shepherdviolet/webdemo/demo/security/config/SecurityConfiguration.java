@@ -6,7 +6,7 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
-import org.springframework.security.crypto.password.NoOpPasswordEncoder;
+import org.springframework.security.crypto.factory.PasswordEncoderFactories;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.provisioning.JdbcUserDetailsManager;
 import org.springframework.security.web.SecurityFilterChain;
@@ -39,12 +39,12 @@ public class SecurityConfiguration {
 
     /**
      * 密码编码器（替代原AuthenticationManagerBuilder中配置的passwordEncoder, 并且无需设置给UserDetailsManager）
-     * 注意：NoOpPasswordEncoder不安全，仅示例用，生产环境需替换为: return new BCryptPasswordEncoder();
+     * 注意：这里使用Spring Security推荐的DelegatingPasswordEncoder, 示例数据密码带{noop}前缀(明文)仅用于演示,
+     * 生产环境请使用BCrypt等强哈希, 例如: return new BCryptPasswordEncoder();
      */
     @Bean
     public PasswordEncoder passwordEncoder() {
-        //noinspection deprecation
-        return NoOpPasswordEncoder.getInstance();
+        return PasswordEncoderFactories.createDelegatingPasswordEncoder();
     }
 
     @Bean

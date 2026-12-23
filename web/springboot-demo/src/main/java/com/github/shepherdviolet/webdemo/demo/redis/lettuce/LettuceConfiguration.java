@@ -74,7 +74,7 @@ public class LettuceConfiguration {
 //                    .disconnectedBehavior(ClientOptions.DisconnectedBehavior.REJECT_COMMANDS) // 配了这个故障转移后不会重连!!!
                     .topologyRefreshOptions(ClusterTopologyRefreshOptions.builder()
                             .enablePeriodicRefresh(Duration.ofSeconds(15)) // 开启定期刷新, 默认关闭; 更新间隔15秒, 默认60秒
-                            .enableAllAdaptiveRefreshTriggers() // 启用全部拓扑刷新定时器
+                            // .enableAllAdaptiveRefreshTriggers() // Lettuce 7.x 默认启用全部自适应拓扑刷新触发器, 无需再调用已弃用的enableAllAdaptiveRefreshTriggers()
                             .build())
                     .build());
             return client;

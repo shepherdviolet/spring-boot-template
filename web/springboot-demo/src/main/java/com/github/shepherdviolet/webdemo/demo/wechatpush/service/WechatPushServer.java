@@ -97,7 +97,7 @@ public class WechatPushServer implements InitializingBean {
                     Response response = client.newCall(new Request.Builder()
                             .url(url)
                             .addHeader("Content-Type", "application/json;charset=utf8")
-                            .post(okhttp3.RequestBody.create(MediaType.parse("application/json;charset=utf-8"), body))
+                            .post(okhttp3.RequestBody.create(body, MediaType.parse("application/json;charset=utf-8")))
                             .build())
                             .execute();
 

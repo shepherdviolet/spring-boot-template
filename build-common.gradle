@@ -44,6 +44,7 @@ configure(subprojects.findAll { it.PROJECT_GROUP == 'web' }) {
 
         // Test dependencies
         testImplementation "org.springframework.boot:spring-boot-starter-test:$version_spring_boot" // NOTICE: All subprojects configured with 'useJUnitPlatform()' must depend on Junit5! (Avoid error "Cannot create Launcher without at least one TestEngine")
+        testImplementation "org.springframework.boot:spring-boot-starter-webmvc-test:$version_spring_boot" // Springboot4开始, WebMvc 测试注解(@WebMvcTest/@AutoConfigureMockMvc/TestRestTemplate)拆分为独立 starter
         //Gradle9:Junit5必须显式依赖junit-platform-launcher:https://docs.gradle.org/8.8/userguide/upgrading_version_8.html#test_framework_implementation_dependencies
         testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
     }
@@ -105,25 +106,14 @@ allprojects {
             eachDependency { DependencyResolveDetails details ->
 
                 if (details.requested.group == 'com.google.protobuf') { details.useVersion "$version_protobuf" } //Fix security issue
-
-                // Spring Boot 4.2.x 管理的传递依赖中仍有未包含安全修复的版本, 这里统一覆盖到同分支最新修订版
-                if (details.requested.group == 'org.springframework.boot') { details.useVersion "$version_spring_boot" }
-                if (details.requested.group == 'tools.jackson') { details.useVersion "$version_jackson3" }
-                if (details.requested.group == 'org.apache.tomcat.embed') { details.useVersion "$version_tomcat" }
-                if (details.requested.group.startsWith('com.fasterxml.jackson') && details.requested.name != 'jackson-annotations') { details.useVersion "$version_jackson" }
-                if (details.requested.group == 'org.thymeleaf' && (details.requested.name == 'thymeleaf' || details.requested.name == 'thymeleaf-spring6')) { details.useVersion "$version_thymeleaf" }
-                if (details.requested.group == 'io.netty') { details.useVersion "$version_netty" }
-                if (details.requested.group == 'org.apache.httpcomponents.client5') { details.useVersion "$version_httpclient5" }
-                if (details.requested.group == 'org.apache.httpcomponents.core5') { details.useVersion "$version_httpcore5" }
-                if (details.requested.group == 'org.apache.kafka' && details.requested.name == 'kafka-clients') { details.useVersion "$version_kafka" }
-                if (details.requested.group == 'ch.qos.logback') { details.useVersion "$version_logback" }
+                if (details.requested.group == 'at.yawk.lz4') { details.useVersion "$version_lz4" }
                 if (details.requested.group == 'com.google.guava' && details.requested.name == 'guava') { details.useVersion "$version_guava" }
                 if (details.requested.group == 'io.grpc') { details.useVersion "$version_grpc" }
                 if (details.requested.group == 'com.squareup.okhttp3') { details.useVersion "$version_okhttp" }
-                if (details.requested.group == 'commons-beanutils') { details.useVersion "$version_commons_beanutils" }
                 if (details.requested.group == 'org.xerial.snappy') { details.useVersion "$version_snappy" }
-                if (details.requested.group == 'at.yawk.lz4') { details.useVersion "$version_lz4" }
-                if (details.requested.group == 'com.alibaba.fastjson2' && details.requested.name == 'fastjson2') { details.useVersion "$version_fastjson2" }
+                if (details.requested.group == 'io.opentelemetry') {
+                    details.useVersion(details.requested.name == 'opentelemetry-exporter-prometheus' ? "$version_opentelemetry_alpha" : "$version_opentelemetry")
+                }
 
             }
 

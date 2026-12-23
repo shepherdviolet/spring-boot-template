@@ -25,3 +25,9 @@
 # system
 .DS_Store
 Thumbs.db
+
+# ai temp
+AGENTS.md
+WORKBUDDY.md
+/harness-temp/
+.workbuddy

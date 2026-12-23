@@ -8,12 +8,12 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
-import org.springframework.web.client.RestTemplate;
+import org.springframework.web.client.RestClient;
 
 import java.math.BigDecimal;
 
 /**
- * RestTemplate示例
+ * RestClient示例
  */
 @RestController
 @RequestMapping("/resttemplate/client")
@@ -24,16 +24,17 @@ public class RestClientController {
     private static final Logger logger = LoggerFactory.getLogger(RestClientController.class);
 
     @Autowired
-    private RestTemplate restTemplate;
+    private RestClient restClient;
 
     /**
      * http://localhost:8000/resttemplate/client/get
      */
     @RequestMapping("/get")
     public String get() {
-        ResponseEntity<SimpleResponse> responseEntity = restTemplate.getForEntity(URL_PREFIX + "/get?name={name}&amount={amount}",
-                SimpleResponse.class,
-                "gettest", 123.45);
+        ResponseEntity<SimpleResponse> responseEntity = restClient.get()
+                .uri(URL_PREFIX + "/get?name={name}&amount={amount}", "gettest", 123.45)
+                .retrieve()
+                .toEntity(SimpleResponse.class);
         logger.info("return status: " + responseEntity.getStatusCode().value());
         logger.info("return headers: " + responseEntity.getHeaders());
         return String.valueOf(responseEntity.getBody());
@@ -44,9 +45,11 @@ public class RestClientController {
      */
     @RequestMapping("/post")
     public String post() {
-        ResponseEntity<SimpleResponse> responseEntity = restTemplate.postForEntity(URL_PREFIX + "/post",
-                new SimpleRequest().setName("posttest").setAmount(new BigDecimal("678.90")),
-                SimpleResponse.class);
+        ResponseEntity<SimpleResponse> responseEntity = restClient.post()
+                .uri(URL_PREFIX + "/post")
+                .body(new SimpleRequest().setName("posttest").setAmount(new BigDecimal("678.90")))
+                .retrieve()
+                .toEntity(SimpleResponse.class);
         logger.info("return status: " + responseEntity.getStatusCode().value());
         logger.info("return headers: " + responseEntity.getHeaders());
         return String.valueOf(responseEntity.getBody());
