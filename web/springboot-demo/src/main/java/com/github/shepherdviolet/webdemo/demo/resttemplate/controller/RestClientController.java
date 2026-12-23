@@ -34,7 +34,7 @@ public class RestClientController {
         ResponseEntity<SimpleResponse> responseEntity = restTemplate.getForEntity(URL_PREFIX + "/get?name={name}&amount={amount}",
                 SimpleResponse.class,
                 "gettest", 123.45);
-        logger.info("return status: " + responseEntity.getStatusCodeValue());
+        logger.info("return status: " + responseEntity.getStatusCode().value());
         logger.info("return headers: " + responseEntity.getHeaders());
         return String.valueOf(responseEntity.getBody());
     }
@@ -47,7 +47,7 @@ public class RestClientController {
         ResponseEntity<SimpleResponse> responseEntity = restTemplate.postForEntity(URL_PREFIX + "/post",
                 new SimpleRequest().setName("posttest").setAmount(new BigDecimal("678.90")),
                 SimpleResponse.class);
-        logger.info("return status: " + responseEntity.getStatusCodeValue());
+        logger.info("return status: " + responseEntity.getStatusCode().value());
         logger.info("return headers: " + responseEntity.getHeaders());
         return String.valueOf(responseEntity.getBody());
     }

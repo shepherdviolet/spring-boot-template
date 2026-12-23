@@ -5,11 +5,10 @@ import com.github.shepherdviolet.webdemo.infra.web.EnhancedCharacterEncodingFilt
 import org.apache.tomcat.util.descriptor.web.SecurityCollection;
 import org.apache.tomcat.util.descriptor.web.SecurityConstraint;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
-import org.springframework.boot.autoconfigure.web.ServerProperties;
 import org.springframework.boot.context.properties.ConfigurationProperties;
-import org.springframework.boot.web.embedded.tomcat.TomcatServletWebServerFactory;
+import org.springframework.boot.servlet.autoconfigure.ServletEncodingProperties;
+import org.springframework.boot.tomcat.servlet.TomcatServletWebServerFactory;
 import org.springframework.boot.web.server.WebServerFactoryCustomizer;
-import org.springframework.boot.web.servlet.server.Encoding;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.web.filter.CharacterEncodingFilter;
@@ -78,12 +77,11 @@ public class WebConfiguration implements LambdaBuildable {
     @Bean
     @ConditionalOnProperty("server.encoding-filter.enable")
     @ConfigurationProperties("server.encoding-filter")
-    public CharacterEncodingFilter enhancedCharacterEncodingFilter(ServerProperties properties) {
-        Encoding encoding = properties.getServlet().getEncoding();
+    public CharacterEncodingFilter enhancedCharacterEncodingFilter(ServletEncodingProperties properties) {
         EnhancedCharacterEncodingFilter filter = new EnhancedCharacterEncodingFilter();
-        filter.setEncoding(encoding.getCharset().name());
-        filter.setForceRequestEncoding(encoding.shouldForce(org.springframework.boot.web.servlet.server.Encoding.Type.REQUEST));
-        filter.setForceResponseEncoding(encoding.shouldForce(org.springframework.boot.web.servlet.server.Encoding.Type.RESPONSE));
+        filter.setEncoding(properties.getCharset().name());
+        filter.setForceRequestEncoding(properties.shouldForce(ServletEncodingProperties.HttpMessageType.REQUEST));
+        filter.setForceResponseEncoding(properties.shouldForce(ServletEncodingProperties.HttpMessageType.RESPONSE));
         return filter;
     }
 

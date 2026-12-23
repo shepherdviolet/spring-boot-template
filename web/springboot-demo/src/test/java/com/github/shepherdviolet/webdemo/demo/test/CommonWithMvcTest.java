@@ -5,9 +5,9 @@ import com.github.shepherdviolet.webdemo.demo.test.service.InnerService;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
+import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.boot.test.mock.mockito.MockBean;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.http.MediaType;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 import org.springframework.test.web.servlet.MockMvc;
@@ -45,8 +45,7 @@ public class CommonWithMvcTest {
      * 对上下文中的InnerService做代理; 会替换上下文中的Bean, 因此下面用@Autowired注入的innerServiceRaw也是代理对象
      * (如果不用when/thenReturn的话, 方法返回都是null)
      */
-    @SuppressWarnings("removal")
-    @MockBean
+    @MockitoBean
     private InnerService innerServiceMock;
 
     @Test

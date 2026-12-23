@@ -1,6 +1,6 @@
 package com.github.shepherdviolet.webdemo.demo.wechatpush.service;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.ObjectMapper;
 import com.github.shepherdviolet.glacimon.java.datastruc.cache.ExpirableCache;
 import com.github.shepherdviolet.glacimon.java.misc.CheckUtils;
 import okhttp3.OkHttpClient;

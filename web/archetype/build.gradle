@@ -9,7 +9,7 @@ dependencies {
     implementation "org.slf4j:jcl-over-slf4j:$version_slf4j"
     implementation "org.springframework.boot:spring-boot-starter-web:$version_spring_boot"
     implementation "org.springframework.boot:spring-boot-starter-thymeleaf:$version_spring_boot"
-    implementation "org.springframework.boot:spring-boot-starter-aop:$version_spring_boot"
+    implementation "org.springframework.boot:spring-boot-starter-aspectj:$version_spring_boot"
     implementation "org.springframework.boot:spring-boot-starter-actuator:$version_spring_boot"
     implementation "org.springframework.boot:spring-boot-starter-validation:$version_spring_boot" //Spring 2.3.3+ required
 

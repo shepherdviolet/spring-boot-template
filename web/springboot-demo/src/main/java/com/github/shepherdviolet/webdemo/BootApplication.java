@@ -2,9 +2,10 @@ package com.github.shepherdviolet.webdemo;
 
 import de.codecentric.boot.admin.server.config.EnableAdminServer;
 import org.springframework.boot.SpringApplication;
-import org.springframework.boot.actuate.autoconfigure.security.servlet.ManagementWebSecurityAutoConfiguration;
+import org.springframework.boot.security.autoconfigure.SecurityAutoConfiguration;
+import org.springframework.boot.security.autoconfigure.actuate.web.servlet.ManagementWebSecurityAutoConfiguration;
+import org.springframework.boot.security.autoconfigure.web.servlet.ServletWebSecurityAutoConfiguration;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
-import org.springframework.boot.autoconfigure.security.servlet.SecurityAutoConfiguration;
 
 /**
  * 入口
@@ -15,6 +16,7 @@ import org.springframework.boot.autoconfigure.security.servlet.SecurityAutoConfi
         //这个方法只能排除spring.factories里声明的自动配置类, 对@Import导入或者@Enable注解启用的无效!
         exclude = {
                 SecurityAutoConfiguration.class, // 排除(禁用)SpringSecurity (未依赖spring-boot-starter-security则无需禁用)
+                ServletWebSecurityAutoConfiguration.class, // 排除(禁用)SpringSecurity Web (Boot 4 拆分出的默认安全过滤链配置)
                 ManagementWebSecurityAutoConfiguration.class, // 排除(禁用)SpringSecurity (未依赖spring-boot-starter-security则无需禁用)
 //                DataSourceAutoConfiguration.class, // 排除数据库自动配置 (如果不需要连接数据库的话)
         },

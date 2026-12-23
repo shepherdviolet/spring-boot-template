@@ -34,11 +34,11 @@ dependencies {
     //如果是非WEB项目, 注掉上面的spring-boot-starter-web改用下面的依赖, 删除Controller与其他web相关的代码即可
     //implementation "org.springframework.boot:spring-boot-starter:$version_spring_boot"
 
-    //Web container : Undertow (替换undertow还要把tomcat的依赖排除掉)
-//    implementation "org.springframework.boot:spring-boot-starter-undertow:$version_spring_boot"
+    //Web container : 替换容器 (Spring Boot 4 已移除 Undertow 支持, 可选 Jetty; 替换时还要把 tomcat 的依赖排除掉)
+//    implementation "org.springframework.boot:spring-boot-starter-jetty:$version_spring_boot"
 
     //Spring boot others
-    implementation "org.springframework.boot:spring-boot-starter-aop:$version_spring_boot" //AOP
+    implementation "org.springframework.boot:spring-boot-starter-aspectj:$version_spring_boot" //AOP (Boot4: spring-boot-starter-aop 更名为 spring-boot-starter-aspectj)
     implementation "org.springframework.boot:spring-boot-starter-actuator:$version_spring_boot" //Actuator
     implementation "org.springframework.boot:spring-boot-starter-validation:$version_spring_boot" //Spring 2.3.3+ required
     implementation "org.springframework.boot:spring-boot-starter-thymeleaf:$version_spring_boot" //Html template
@@ -67,20 +67,20 @@ dependencies {
     // [Datasource 1] H2
     implementation "com.h2database:h2:$version_h2"//H2
     // [Datasource 2] Mysql 8
-//    implementation "mysql:mysql-connector-java:$version_mysql8"//mysql
+//    implementation "com.mysql:mysql-connector-j:$version_mysql8"//mysql
     // [Datasource 3] Mysql 5
 //    implementation "mysql:mysql-connector-java:$version_mysql5"//mysql
     // [Datasource 4] Oracle
-//    implementation "com.oracle:ojdbc6:$version_oracle"//oracle, 在jcenter有 (但是jcenter停服了?)
+//    implementation "com.oracle.database.jdbc:ojdbc11:$version_oracle"//oracle
     // [Datasource 5] Oracle + Tomcat连接池
-//    implementation "com.oracle:ojdbc6:$version_oracle"//oracle, 在jcenter有 (但是jcenter停服了?)
+//    implementation "com.oracle.database.jdbc:ojdbc11:$version_oracle"//oracle
 //    implementation "org.apache.tomcat:tomcat-jdbc:$version_tomcat_jdbc"//tomcat连接池
     // [Datasource 6] Mysql 8 + Druid连接池
-//    implementation "mysql:mysql-connector-java:$version_mysql8"//mysql
-//    implementation ("com.alibaba:druid-spring-boot-starter:$version_druid_starter") {exclude group: "org.springframework.boot"}//druid连接池, https://github.com/alibaba/druid/tree/master/druid-spring-boot-starter/
+//    implementation "com.mysql:mysql-connector-j:$version_mysql8"//mysql
+//    implementation ("com.alibaba:druid-spring-boot-3-starter:$version_druid_starter") {exclude group: "org.springframework.boot"}//druid连接池, https://github.com/alibaba/druid/tree/master/druid-spring-boot-starter/
     // [Datasource 7] 多数据源: Mysql 8 + Druid连接池, 参考DruidMultiDataSourceConfiguration
-//    implementation "mysql:mysql-connector-java:$version_mysql8"//mysql
-//    implementation ("com.alibaba:druid-spring-boot-starter:$version_druid_starter") {exclude group: "org.springframework.boot"}//druid连接池, https://github.com/alibaba/druid/tree/master/druid-spring-boot-starter/
+//    implementation "com.mysql:mysql-connector-j:$version_mysql8"//mysql
+//    implementation ("com.alibaba:druid-spring-boot-3-starter:$version_druid_starter") {exclude group: "org.springframework.boot"}//druid连接池, https://github.com/alibaba/druid/tree/master/druid-spring-boot-starter/
 
     //Cache//////////////////////////////////////////////////////////////////////////////////////////////
 
@@ -92,7 +92,6 @@ dependencies {
     //RocketMQ
     //特殊情况: 在这里SpringBootAdmin和RocketMQ的netty包有冲突, 要启用Admin得先把RocketMQ依赖的netty排除掉(错误:java.lang.NoSuchMethodError: io.netty.bootstrap.Bootstrap.config)
     implementation ("org.apache.rocketmq:rocketmq-client:$version_rocketmq") { exclude group: "io.netty" }
-    implementation ("org.apache.rocketmq:rocketmq-acl:$version_rocketmq") { exclude group: "io.netty" }
     //官方的工具库, 可选
 //    implementation ("org.apache.rocketmq:rocketmq-spring-boot-starter:$version_rocketmq_spring") { exclude group: "io.netty" }
 

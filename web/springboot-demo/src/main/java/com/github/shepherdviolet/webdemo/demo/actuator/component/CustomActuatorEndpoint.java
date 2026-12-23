@@ -14,7 +14,7 @@ import java.util.Map;
  */
 @SuppressWarnings("removal")
 @Component
-@Endpoint(id = "custom", enableByDefault = true)
+@Endpoint(id = "custom")
 public class CustomActuatorEndpoint implements StreamingBuildable {
 
     private Logger logger = LoggerFactory.getLogger(getClass());
