@@ -32,7 +32,26 @@ configure(subprojects.findAll { it.PROJECT_GROUP == 'web' }) {
     test {
         // For JUnit5: Avoid IDEA reporting "No tests found for given includes" error when executing tests individually
         // NOTICE: All subprojects configured with 'useJUnitPlatform()' must depend on Junit5! (Avoid error "Cannot create Launcher without at least one TestEngine")
-        useJUnitPlatform()
+        useJUnitPlatform {
+            // 依赖外部中间件的测试打@Tag("middleware"), 默认不执行; 启动中间件后用 -PrunMiddlewareTests=true 运行
+            if (!project.hasProperty('runMiddlewareTests')) {
+                excludeTags 'middleware'
+            }
+        }
+        // 测试日志/tomcat临时目录改为工程 build 目录, 避免 application-win.yaml 中 D:/__Temp/... 在本机不存在导致 Logback 初始化失败
+        def testLogDir = layout.buildDirectory.dir("test-logs").get().asFile.absolutePath.replace('\\', '/')
+        systemProperty 'log.path', testLogDir + '/'
+        systemProperty 'log.archive-path', testLogDir + '/archive'
+        systemProperty 'log.level.console', 'OFF'
+        systemProperty 'server.tomcat.basedir', layout.buildDirectory.dir("tomcat").get().asFile.absolutePath.replace('\\', '/')
+        if (project.hasProperty('runMiddlewareTests')) {
+            // 开启中间件集成测试时每个测试类独立JVM, 避免多个Spring测试上下文同进程重复注册RocketMQ消费组
+            forkEvery = 1
+            // Apollo测试连接参数(仅开启中间件集成测试时注入, 平时不影响普通测试)
+            systemProperty 'env', 'dev'
+            systemProperty 'app.id', 'springboot-demo'
+            systemProperty 'apollo.cache-dir', testLogDir + '/apollo-cache'
+        }
     }
 
     // WEB工程通用依赖
@@ -68,7 +87,26 @@ configure(subprojects.findAll { it.PROJECT_GROUP in ['module'] }) {
     test {
         // For JUnit5: Avoid IDEA reporting "No tests found for given includes" error when executing tests individually
         // NOTICE: All subprojects configured with 'useJUnitPlatform()' must depend on Junit5! (Avoid error "Cannot create Launcher without at least one TestEngine")
-        useJUnitPlatform()
+        useJUnitPlatform {
+            // 依赖外部中间件的测试打@Tag("middleware"), 默认不执行; 启动中间件后用 -PrunMiddlewareTests=true 运行
+            if (!project.hasProperty('runMiddlewareTests')) {
+                excludeTags 'middleware'
+            }
+        }
+        // 测试日志/tomcat临时目录改为工程 build 目录, 避免 application-win.yaml 中 D:/__Temp/... 在本机不存在导致 Logback 初始化失败
+        def testLogDir = layout.buildDirectory.dir("test-logs").get().asFile.absolutePath.replace('\\', '/')
+        systemProperty 'log.path', testLogDir + '/'
+        systemProperty 'log.archive-path', testLogDir + '/archive'
+        systemProperty 'log.level.console', 'OFF'
+        systemProperty 'server.tomcat.basedir', layout.buildDirectory.dir("tomcat").get().asFile.absolutePath.replace('\\', '/')
+        if (project.hasProperty('runMiddlewareTests')) {
+            // 开启中间件集成测试时每个测试类独立JVM, 避免多个Spring测试上下文同进程重复注册RocketMQ消费组
+            forkEvery = 1
+            // Apollo测试连接参数(仅开启中间件集成测试时注入, 平时不影响普通测试)
+            systemProperty 'env', 'dev'
+            systemProperty 'app.id', 'springboot-demo'
+            systemProperty 'apollo.cache-dir', testLogDir + '/apollo-cache'
+        }
     }
 
     // 库工程通用依赖
@@ -106,6 +144,12 @@ allprojects {
             eachDependency { DependencyResolveDetails details ->
 
                 if (details.requested.group == 'com.google.protobuf') { details.useVersion "$version_protobuf" } //Fix security issue
+                // rocketmq-spring-boot-starter 传递的 Jackson 2 版本过旧(2.11.1), 对齐到 Spring Boot 4.2.1 托管的 Jackson 2.21.x
+                if (details.requested.group == 'com.fasterxml.jackson.core') {
+                    // jackson-annotations 2.x 不带 patch 版本(2.21), 其余与 Jackson 2.21.9 对齐
+                    details.useVersion(details.requested.name == 'jackson-annotations' ? "$version_jackson2_annotations" : "$version_jackson2")
+                }
+                if (details.requested.group == 'com.fasterxml.jackson.datatype' || details.requested.group == 'com.fasterxml.jackson.module') { details.useVersion "$version_jackson2" }
                 if (details.requested.group == 'at.yawk.lz4') { details.useVersion "$version_lz4" }
                 if (details.requested.group == 'com.google.guava' && details.requested.name == 'guava') { details.useVersion "$version_guava" }
                 if (details.requested.group == 'io.grpc') { details.useVersion "$version_grpc" }
@@ -122,6 +166,7 @@ allprojects {
 
     // 忽略编译日志中的警告信息
     tasks.withType(JavaCompile) {
+        options.release = 17
         options.compilerArgs += [
                 '-Xlint:-options',     // 忽略关于过时选项的警告
         ]

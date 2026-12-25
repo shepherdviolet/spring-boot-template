@@ -63,7 +63,7 @@ public class BootApplication {
         SpringApplication.run(BootApplication.class, args);
 
         //非WEB项目启动
-        //Spring会根据Classpath下是否存在Servlet等类来判断是否WEB模式, 判断为WEB模式时, 如果未依赖spring-boot-starter-web, 会直接结束进程(不会进入后面的自旋循环)
+        //Spring会根据Classpath下是否存在Servlet等类来判断是否WEB模式, 判断为WEB模式时, 如果未依赖spring-boot-starter-webmvc, 会直接结束进程(不会进入后面的自旋循环)
         //所以强制设置为非WEB模式, 然后再用自旋循环可以解决启动后立刻结束的问题
 //        Thread thread = Thread.currentThread();
 //        Runtime.getRuntime().addShutdownHook(new Thread(new Runnable() {

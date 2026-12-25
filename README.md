@@ -1,4 +1,4 @@
-# SpringBoot 3.X Gradle工程模板
+# SpringBoot 4.X Gradle工程模板
 
 * 用于快速创建一个SpringBoot工程
 * [Github Home](https://github.com/shepherdviolet/spring-boot-template)
@@ -13,7 +13,7 @@
 
 ## 内含一些示例程序
 
-* Spring及第三方组件的使用示例: [web/demo/src/main/java/com/github/shepherdviolet/webdemo/demo](https://github.com/shepherdviolet/spring-boot-template/tree/master/web/demo/src/main/java/com/github/shepherdviolet/webdemo/demo)
+* Spring及第三方组件的使用示例: [web/demo/src/main/java/com/github/shepherdviolet/webdemo/demo](https://github.com/shepherdviolet/spring-boot-template/tree/master/web/springboot-demo/src/main/java/com/github/shepherdviolet/webdemo/demo)
 
 <br>
 <br>

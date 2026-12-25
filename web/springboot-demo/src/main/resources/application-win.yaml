@@ -22,9 +22,6 @@ log:
 ## Web Container ####################################################################################################
 
 
-# Undertow does not support static resource loading (like js img), Use Tomcat instead if you want
-# Undertow不支持静态资源加载(例如 js img), 需要的话改用Tomcat
-
 ## tomcat
 server:
   port: 8000
@@ -40,7 +37,7 @@ server:
       min-spare: 10
     ## 启用相对路径重定向 (直接返回相对路径, 例如'Location: /path ', 让浏览器自己拼接协议/域名/端口)
 #    use-relative-redirects: true
-  ## shutdown graceful (springboot2.3+)
+  ## shutdown graceful
 #  shutdown: graceful
   ## set charset for x-www-form-urlencoded, default: UTF-8
 #  servlet:
@@ -59,45 +56,6 @@ server:
 #    min-response-size: 2048
   ## (慎用!!!高风险!!!)让Tomcat直接处理(信任)X-Forwarded-*头, 这样sendRedirect自动补全相对路径时, 协议根据X-Forwarded-Proto, 端口根据X-Forwarded-Port, 参考笔记'spring-MVC-重定向+代理环境协议适配.md'
 #  forward-headers-strategy: NATIVE
-
-## tomcat for springboot 2.2-
-#server:
-#  port: 8000
-#  address: 0.0.0.0
-#  tomcat:
-#    basedir: D:/__Temp/tomcat/tmp
-#    max-threads: 200
-#    accept-count: 200
-#    max-connections: 2000
-#    min-spare-threads: 10
-#    max-http-post-size: 10485760
-#  compression:
-#    enabled: true
-#    mime-types: application/json,application/xml,text/html,text/xml,text/plain
-#    min-response-size: 2048
-
-## undertow
-#server:
-#  port: 8000
-#  address: 0.0.0.0
-#  undertow:
-#    buffer-size: 4096
-#    direct-buffers: true
-#    max-http-post-size: 10485760
-#    threads:
-#      io: 4
-#      worker: 256
-
-## undertow for springboot 2.2-
-#server:
-#  port: 8000
-#  address: 0.0.0.0
-#  undertow:
-#    io-threads: 4
-#    worker-threads: 256
-#    buffer-size: 4096
-#    direct-buffers: true
-#    max-http-post-size: 10485760
 
 ## tomcat SSL ###############################################################################################
 ## 生成私钥: openssl genrsa -out private_key.pem 2048

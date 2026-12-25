@@ -34,7 +34,7 @@ public class ErrorController extends AbstractErrorController {
         this.errorAttributes = errorAttributes;
     }
 
-    // springboot 2.3.x 删除了该方法, 只能通过server.error.path参数设置错误页面路径
+    // Spring Boot 4 已无 getErrorPath 方法, 通过 server.error.path 参数设置错误页面路径
 //    @Value("${server.error.path:${error.path:/error}}")
 //    private String errorPath;
 //    @Override

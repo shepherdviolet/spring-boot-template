@@ -86,9 +86,10 @@ public class AccessTokenServer extends ExpirableCache<String> implements Initial
             logger.debug("Update access_token response body:" + result + ", key:" + key);
 
             Map<?, ?> map = objectMapper.readValue(result, Map.class);
-            Double errorCode = (Double) map.get("errcode");
+            // 注意: Jackson 3 对整数默认反序列化为 Integer/Long, 必须用 Number 接收, 不能强转 Double
+            Number errorCode = (Number) map.get("errcode");
             String accessToken = (String) map.get("access_token");
-            Double expires = (Double) map.get("expires_in");
+            Number expires = (Number) map.get("expires_in");
 
             if (errorCode != null){
                 throw new RuntimeException("Error while parsing access_token from response body, reject code:" + errorCode + ", key:" + key);
@@ -102,7 +103,7 @@ public class AccessTokenServer extends ExpirableCache<String> implements Initial
                 throw new RuntimeException("Error while parsing access_token from response body, missing expires, key:" + key);
             }
 
-            return new ExpirableCache.UpdateResult<>(accessToken, (long)(expires * 1000D));
+            return new ExpirableCache.UpdateResult<>(accessToken, expires.longValue() * 1000L);
 
         } catch (IOException e) {
             throw new RuntimeException("Error while getting access_token, Exception, key:" + key, e);

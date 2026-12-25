@@ -11,9 +11,8 @@ dependencies {
 
     //Log/////////////////////////////////////////////////////////////////////////////////////////////
 
-    //Log, jcl-over-slf4j用于把commons-logging的日志交给slf4j输出
+    //Log: Spring 7 已移除 spring-jcl, 改用 commons-logging 1.3.x; Boot 4 的 logging starter 已统一桥接到 SLF4J/Logback, 无需 jcl-over-slf4j
     implementation "ch.qos.logback:logback-classic:$version_logback"
-    implementation "org.slf4j:jcl-over-slf4j:$version_slf4j"
 
     //Optional 3rd library/////////////////////////////////////////////////////////////////////////////
 
@@ -27,15 +26,15 @@ dependencies {
 
     //Spring///////////////////////////////////////////////////////////////////////////////////////////
 
-    //Common web
-    implementation "org.springframework.boot:spring-boot-starter-web:$version_spring_boot"
+    //Common web (Boot 4 起 spring-boot-starter-web 更名为 spring-boot-starter-webmvc)
+    implementation "org.springframework.boot:spring-boot-starter-webmvc:$version_spring_boot"
 
     //Common no web
-    //如果是非WEB项目, 注掉上面的spring-boot-starter-web改用下面的依赖, 删除Controller与其他web相关的代码即可
+    //如果是非WEB项目, 注掉上面的spring-boot-starter-webmvc改用下面的依赖, 删除Controller与其他web相关的代码即可
     //implementation "org.springframework.boot:spring-boot-starter:$version_spring_boot"
 
     //Web container : 替换容器 (Spring Boot 4 已移除 Undertow 支持, 可选 Jetty)
-    //切换Jetty: 将上面的 spring-boot-starter-web 排除 spring-boot-starter-tomcat, 并解开下面这行注释; WebConfiguration中的Tomcat调优会自动跳过
+    //切换Jetty: 将上面的 spring-boot-starter-webmvc 排除 spring-boot-starter-tomcat, 并解开下面这行注释; WebConfiguration中的Tomcat调优会自动跳过
 //    implementation "org.springframework.boot:spring-boot-starter-jetty:$version_spring_boot"
     //WebConfiguration中的Tomcat调优代码编译依赖(仅编译期, 运行时容器仍由 starter-web / starter-jetty 决定; 切换Jetty时保留它)
     compileOnly "org.springframework.boot:spring-boot-starter-tomcat:$version_spring_boot"
@@ -71,8 +70,6 @@ dependencies {
     implementation "com.h2database:h2:$version_h2"//H2
     // [Datasource 2] Mysql 8
 //    implementation "com.mysql:mysql-connector-j:$version_mysql8"//mysql
-    // [Datasource 3] Mysql 5
-//    implementation "mysql:mysql-connector-java:$version_mysql5"//mysql
     // [Datasource 4] Oracle
 //    implementation "com.oracle.database.jdbc:ojdbc11:$version_oracle"//oracle
     // [Datasource 5] Oracle + Tomcat连接池
@@ -96,10 +93,11 @@ dependencies {
     //特殊情况: 在这里SpringBootAdmin和RocketMQ的netty包有冲突, 要启用Admin得先把RocketMQ依赖的netty排除掉(错误:java.lang.NoSuchMethodError: io.netty.bootstrap.Bootstrap.config)
     implementation ("org.apache.rocketmq:rocketmq-client:$version_rocketmq") { exclude group: "io.netty" }
     //官方的工具库, 可选
+    //注意: rocketmq-spring-boot-starter 2.3.6 仍基于 Spring 5.3/Boot 2 生态, 与 Spring Boot 4 存在兼容风险, 启用前需验证(必要时排除传递依赖或改用原生 rocketmq-client)
 //    implementation ("org.apache.rocketmq:rocketmq-spring-boot-starter:$version_rocketmq_spring") { exclude group: "io.netty" }
 
-    //Kafka
-    implementation "org.springframework.kafka:spring-kafka:$version_spring_kafka"
+    //Kafka (Spring Boot 4 模块化后自动配置拆到 spring-boot-kafka, 需使用官方 starter)
+    implementation "org.springframework.boot:spring-boot-starter-kafka:$version_spring_boot"
 
     //Apollo///////////////////////////////////////////////////////////////////////////////////////////
 

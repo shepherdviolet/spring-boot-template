@@ -23,7 +23,7 @@ spring:
   ## default profile
   profiles:
     active: win
-  ## import other yaml configs (springboot 2.4+ required)
+  ## import other yaml configs
   config:
     import:
       - classpath:springboot-admin.yaml
@@ -75,19 +75,6 @@ spring:
 #    driver-class-name: com.mysql.cj.jdbc.Driver
 #    #In startup bat: spring.datasource.url="jdbc:mysql://..."
 #    url: jdbc:mysql://127.0.0.1:3306/test?useUnicode=true&characterEncoding=utf-8&useSSL=false&allowPublicKeyRetrieval=true&cachePrepStmts=false&serverTimezone=Hongkong
-#    username: test
-#    password: test
-#    initial-size: 5
-#    min-idle: 5
-#    max-idle: 50
-#    max-active: 50
-#    max-wait: 5000
-#    validation-query: SELECT 1 FROM DUAL
-  ## [Datasource 3] Mysql 5 (Do not exclude DataSourceAutoConfiguration!)
-#  datasource:
-#    driver-class-name: com.mysql.jdbc.Driver
-#    #In startup bat: spring.datasource.url="jdbc:mysql://..."
-#    url: jdbc:mysql://127.0.0.1:3306/test?useUnicode=true&characterEncoding=utf-8&useSSL=false
 #    username: test
 #    password: test
 #    initial-size: 5
@@ -191,7 +178,10 @@ spring:
 #      charset: UTF-8
 #      force: true
   ## Sentinel client, https://github.com/alibaba/spring-cloud-alibaba/wiki/Sentinel, DefaultLog: ${user.home}/logs/csp
+  ## 注意: 启用Sentinel时需同时取消下方 compatibility-verifier 注释(Spring Cloud 5.0.0版本检查器只声明兼容Boot 4.0.x, Boot 4.2.1需关闭检查)
 #  cloud:
+#    compatibility-verifier:
+#      enabled: false
 #    sentinel:
 #      enabled: true
 #      transport:

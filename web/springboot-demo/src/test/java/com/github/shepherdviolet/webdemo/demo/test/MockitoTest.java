@@ -25,8 +25,8 @@ import static org.mockito.Mockito.*;
  * <p>这种方式不会侵入Spring上下文, 只是通过initMocks方法对当前Test类中标有@Mock/@InjectMocks注解的对象进行代理, 替换实现.
  * 适合测试简单的情况(测试某个Bean, 包括它依赖的Bean). </p>
  *
- * <p>2.Spring集成方式: @WebMvcTest + @MockBean 或者 @SpringBootTest + @AutoConfigureMockMvc + @MockBean</p>
- * <p>这种方式侵入Spring上下文, 会对标有@MockBean注解的对象进行代理, 并替换Spring上下文中的对象.
+ * <p>2.Spring集成方式: @WebMvcTest + @MockitoBean 或者 @SpringBootTest + @AutoConfigureMockMvc + @MockitoBean</p>
+ * <p>这种方式侵入Spring上下文, 会对标有@MockitoBean注解的对象进行代理, 并替换Spring上下文中的对象.
  * 适合测试复杂的情况(用到上下文中很多Bean). </p>
  */
 @SpringBootTest(classes = TestApplication.class)

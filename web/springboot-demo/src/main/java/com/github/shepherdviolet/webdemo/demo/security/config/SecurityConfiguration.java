@@ -17,7 +17,7 @@ import javax.sql.DataSource;
  * SpringSecurity示例
  */
 @Configuration("MySecurityConfiguration")
-@EnableWebSecurity // 启用Web安全配置（Spring Boot 3.x建议显式添加）
+@EnableWebSecurity // 启用Web安全配置（Spring Boot 4 / Spring Security 7 建议显式添加）
 @EnableMethodSecurity(prePostEnabled = true) // 允许@PreAuthorize
 @ComponentScan({
         "com.github.shepherdviolet.webdemo.demo.security.controller",

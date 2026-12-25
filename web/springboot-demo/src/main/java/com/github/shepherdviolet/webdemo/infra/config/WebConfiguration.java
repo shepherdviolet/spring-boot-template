@@ -95,37 +95,4 @@ public class WebConfiguration implements LambdaBuildable {
         return filter;
     }
 
-    /**
-     * Undertow调优
-     */
-//    @Bean
-//    public WebServerFactoryCustomizer<UndertowServletWebServerFactory> webServerFactoryCustomizer() {
-//        return factory -> {
-//            factory.addBuilderCustomizers(builder -> {
-//                //[坑]客户端如果与服务端保持连接, 不断开连接的话, 服务端的XNIO task线程会被挂住, 所有task都挂住后服务端就不会响应任何请求了
-//                //jstack可见task线程RUNNABLE 一直在poll0, 正常应该是WAITING状态
-//                //配置以后, 一旦超时会抛出 org.xnio.channels.ReadTimeoutException org.xnio.channels.WriteTimeoutException 异常
-//                builder.setSocketOption(Options.READ_TIMEOUT, 60000)
-//                        .setSocketOption(Options.WRITE_TIMEOUT, 60000);
-//            });
-//            factory.addDeploymentInfoCustomizers(deploymentInfo -> {
-//                //[安全]禁用不安全的HTTP方法, 测试:curl -v -X TRACE http://localhost:8000/
-//                deploymentInfo.addSecurityConstraint(new SecurityConstraint()
-//                        .addWebResourceCollection(
-//                                new WebResourceCollection()
-//                                        .addUrlPattern("/*")
-//                                        .addHttpMethod("TRACE")
-//                                        .addHttpMethod("HEAD")
-//                                        .addHttpMethod("DELETE")
-//                                        .addHttpMethod("SEARCH")
-//                                        .addHttpMethod("PROPFIND")
-//                                        .addHttpMethod("COPY")
-//                                        .addHttpMethod("OPTIONS") // CORS 跨域有用
-//                                        .addHttpMethod("PUT")
-//                        )
-//                );
-//            });
-//        };
-//    }
-
 }

@@ -29,8 +29,8 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
  * <p>这种方式不会侵入Spring上下文, 只是通过initMocks方法对当前Test类中标有@Mock/@InjectMocks注解的对象进行代理, 替换实现.
  * 适合测试简单的情况(测试某个Bean, 包括它依赖的Bean). </p>
  *
- * <p>2.Spring集成方式: @WebMvcTest + @MockBean 或者 @SpringBootTest + @AutoConfigureMockMvc + @MockBean</p>
- * <p>这种方式侵入Spring上下文, 会对标有@MockBean注解的对象进行代理, 并替换Spring上下文中的对象.
+ * <p>2.Spring集成方式: @WebMvcTest + @MockitoBean 或者 @SpringBootTest + @AutoConfigureMockMvc + @MockitoBean</p>
+ * <p>这种方式侵入Spring上下文, 会对标有@MockitoBean注解的对象进行代理, 并替换Spring上下文中的对象.
  * 适合测试复杂的情况(用到上下文中很多Bean). </p>
  */
 @SpringBootTest(classes = TestApplication.class) // 多个SpringBootTest类, 如果classes和webEnvironment等参数一致, 则实际上下文是同一个; 如果不一致, 则会启动多个上下文. (不过, 测试类里的配置和MockBean是相互独立的)
@@ -62,7 +62,7 @@ public class CommonWithMvcTest {
     }
 
     /**
-     * 由于是Spring集成方式, 所以这里用@Autowired注入的innerServiceRaw也是代理对象 (因为上面用@MockBean标记了innerServiceMock)
+     * 由于是Spring集成方式, 所以这里用@Autowired注入的innerServiceRaw也是代理对象 (因为上面用@MockitoBean标记了innerServiceMock)
      */
     @Autowired
     private InnerService innerServiceRaw;

@@ -57,9 +57,10 @@ public class PropertiesController {
     private String byXml;
 
     /**
-     * http://localhost:8000/common/properties/
+     * http://localhost:8000/common/properties
+     * (Spring 6.0+/7 默认移除了尾部斜杠匹配, 这里显式同时兼容带/不带尾部斜杠)
      */
-    @RequestMapping("")
+    @RequestMapping({"", "/"})
     public String test() {
         logger.info(toString());
         return toString();
