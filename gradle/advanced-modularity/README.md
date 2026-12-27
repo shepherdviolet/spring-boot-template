@@ -129,7 +129,7 @@
 * Sample | 示例
 
 ```text
-configure(subprojects.findAll { it.PROJECT_GROUP == 'web' }) {
+configure(subprojects.findAll { it.PROJECT_GROUP == 'apps' }) {
 
     apply plugin: 'java'
     apply plugin: 'org.springframework.boot'
@@ -155,7 +155,7 @@ configure(subprojects.findAll { it.PROJECT_GROUP == 'web' }) {
 
 }
 
-configure(subprojects.findAll { it.PROJECT_GROUP in ['module'] }) {
+configure(subprojects.findAll { it.PROJECT_GROUP in ['modules'] }) {
 
     apply plugin: 'java-library'
 

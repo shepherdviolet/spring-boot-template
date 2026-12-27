@@ -1,9 +1,10 @@
 {
-  "web": {
-    "web-archetype": "web/archetype",
-    "springboot-demo": "web/springboot-demo"
+  "apps": {
+    "archetype-web": "apps/archetype-web",
+    "archetype-service": "apps/archetype-service",
+    "sample": "apps/sample"
   },
-  "module": {
-    "module-archetype": "module/archetype"
+  "modules": {
+    "archetype-module": "modules/archetype-module"
   }
 }

@@ -1,0 +1,47 @@
+
+spring:
+  application:
+    name: ${app.id}
+  ## default profile
+  profiles:
+    active: win
+  ## Jackson config
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: GMT+8
+    default-property-inclusion: non_null
+  ## i18n message
+  messages:
+    basename: msg/messages
+    encoding: UTF-8
+  ## MVC config for web app
+  mvc:
+    view:
+      prefix: /
+      suffix: .html
+
+## error translate
+messages:
+  error-code:
+    basename: msg/error-code
+  error-desc:
+    basename: msg/error-desc
+
+## RPC #############################################################################################################
+## 通过服务名调用Service应用, 服务名=service应用的spring.application.name
+rpc:
+  # <replace-by>   service-url: http://${service_app_id}
+  service-url: http://archetype-service
+
+## Eureka 服务注册与发现(客户端) ####################################################################################
+## 示例使用Eureka, 实际可切换为Consul/Zookeeper等其他注册中心(见build.gradle注释)
+eureka:
+  instance:
+    hostname: localhost
+  client:
+    register-with-eureka: true
+    fetch-registry: true
+    ## 缩短刷新间隔, 便于演示快速发现服务(生产环境可用默认值30)
+    registry-fetch-interval-seconds: 5
+    service-url:
+      defaultZone: http://localhost:8081/eureka/

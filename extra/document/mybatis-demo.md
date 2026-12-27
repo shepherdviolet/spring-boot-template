@@ -18,7 +18,7 @@ dependencies {
 
 * 修改BootApplication
 * 注释掉exclude
-* 将"com.github.shepherdviolet.webdemo.demo.mybatis.config"加入扫包路径
+* 将"com.github.shepherdviolet.sample.samples.mybatis.config"加入扫包路径
 
 ```text
 @SpringBootApplication(
@@ -29,7 +29,7 @@ dependencies {
 @ComponentScan(
         {
                 ......
-                "com.github.shepherdviolet.webdemo.demo.mybatis.config",
+                "com.github.shepherdviolet.sample.samples.mybatis.config",
         }
 )
 ```
@@ -39,8 +39,8 @@ dependencies {
 
 ```text
 mybatis:
-  mapper-locations: classpath:config/demo/mybatis/mapper/*.xml
-  config-location: classpath:config/demo/mybatis/mybatis-config.xml
+  mapper-locations: classpath:config/samples/mybatis/mapper/*.xml
+  config-location: classpath:config/samples/mybatis/mybatis-config.xml
 ```
 
 * 配置数据源spring.datasource
@@ -52,8 +52,8 @@ mybatis:
     username: sa
     password: sa
     driver-class-name: org.h2.Driver
-    schema: classpath:config/demo/mybatis/h2init/schema.sql
-    data: classpath:config/demo/mybatis/h2init/data.sql
+    schema: classpath:config/samples/mybatis/h2init/schema.sql
+    data: classpath:config/samples/mybatis/h2init/data.sql
     initialization-mode: always
 #  datasource:
 #    url: jdbc:mysql://127.0.0.1:3306/test

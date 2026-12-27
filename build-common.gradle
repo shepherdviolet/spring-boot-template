@@ -4,7 +4,7 @@
 ///////////////////////////////////////////////////////////////////////////////////////////////
 
 // WEB工程通用配置 (根据组别筛选)
-configure(subprojects.findAll { it.PROJECT_GROUP == 'web' }) {
+configure(subprojects.findAll { it.PROJECT_GROUP == 'apps' }) {
 
     apply plugin: 'java' // JAVA应用(只能用implementation依赖方法)
     apply plugin: 'org.springframework.boot' // 文档: https://docs.spring.io/spring-boot/docs/2.1.0.RELEASE/gradle-plugin/reference/html/
@@ -21,7 +21,7 @@ configure(subprojects.findAll { it.PROJECT_GROUP == 'web' }) {
     // config of bootJar
     bootJar {
         // main class
-        mainClass = main_class // 配在web/*/gradle.properties里
+        mainClass = main_class // 配在apps/*/gradle.properties里
 
         // 可选: 生成一个Unix可执行文件(在jar包头部有shell脚本), 文档: https://docs.spring.io/spring-boot/docs/2.1.0.RELEASE/reference/html/deployment-install.html
         //launchScript {
@@ -49,7 +49,7 @@ configure(subprojects.findAll { it.PROJECT_GROUP == 'web' }) {
             forkEvery = 1
             // Apollo测试连接参数(仅开启中间件集成测试时注入, 平时不影响普通测试)
             systemProperty 'env', 'dev'
-            systemProperty 'app.id', 'springboot-demo'
+            systemProperty 'app.id', 'sample'
             systemProperty 'apollo.cache-dir', testLogDir + '/apollo-cache'
         }
     }
@@ -58,6 +58,7 @@ configure(subprojects.findAll { it.PROJECT_GROUP == 'web' }) {
     dependencies {
 //        // Import BOMs
         implementation platform("com.github.shepherdviolet.glacimon:glacimon-bom:$version_glacimon")
+        implementation platform("org.springframework.cloud:spring-cloud-dependencies:$version_spring_cloud")
 //        implementation platform(project(':my-bom')) // Project BOM
 //        implementation enforcedPlatform("com.github.shepherdviolet.glacimon:glacimon-bom:$version_glacimon") // 强制覆盖手动依赖的版本
 
@@ -71,7 +72,7 @@ configure(subprojects.findAll { it.PROJECT_GROUP == 'web' }) {
 }
 
 // 库工程通用配置 (根据组别筛选)
-configure(subprojects.findAll { it.PROJECT_GROUP in ['module'] }) {
+configure(subprojects.findAll { it.PROJECT_GROUP in ['modules'] }) {
 
     apply plugin: 'java-library' // JAVA库(能用implementation和api依赖方法)
 
@@ -104,7 +105,7 @@ configure(subprojects.findAll { it.PROJECT_GROUP in ['module'] }) {
             forkEvery = 1
             // Apollo测试连接参数(仅开启中间件集成测试时注入, 平时不影响普通测试)
             systemProperty 'env', 'dev'
-            systemProperty 'app.id', 'springboot-demo'
+            systemProperty 'app.id', 'sample'
             systemProperty 'apollo.cache-dir', testLogDir + '/apollo-cache'
         }
     }
@@ -113,6 +114,7 @@ configure(subprojects.findAll { it.PROJECT_GROUP in ['module'] }) {
     dependencies {
 //        // Import BOMs
         api platform("com.github.shepherdviolet.glacimon:glacimon-bom:$version_glacimon")
+        api platform("org.springframework.boot:spring-boot-dependencies:$version_spring_boot")
 //        api platform(project(':my-bom')) // Project BOM
 //        api enforcedPlatform("com.github.shepherdviolet.glacimon:glacimon-bom:$version_glacimon") // 强制覆盖手动依赖的版本
 
@@ -229,7 +231,7 @@ allprojects {
  *
  * 参考文档: https://docs.spring.io/spring-boot/docs/2.1.0.RELEASE/gradle-plugin/reference/html/
  */
-//configure(subprojects.findAll { it.PROJECT_GROUP == 'web' }) {
+//configure(subprojects.findAll { it.PROJECT_GROUP == 'apps' }) {
 //
 //    //插件引入和基本配置这里省略了, 请自行加上
 //
@@ -238,7 +240,7 @@ allprojects {
 //        enabled = true
 //        version project_version
 //        manifest {
-//            attributes "Manifest-Version": 1.0, 'Main-Class': main_class // 配在web/*/gradle.properties里
+//            attributes "Manifest-Version": 1.0, 'Main-Class': main_class // 配在apps/*/gradle.properties里
 //        }
 //    }
 //
@@ -288,7 +290,7 @@ allprojects {
 /*
  * 示例: 从依赖的JAR包中提取文件
  */
-//configure(subprojects.findAll { it.PROJECT_GROUP == 'web' }) {
+//configure(subprojects.findAll { it.PROJECT_GROUP == 'apps' }) {
 //
 //    configurations {
 //        scriptJar
@@ -316,7 +318,7 @@ allprojects {
 /*
  * 示例: 将其他模块编译出来的jar复制到本模块jar包中
  */
-//configure(subprojects.findAll { it.PROJECT_GROUP == 'web' }) {
+//configure(subprojects.findAll { it.PROJECT_GROUP == 'apps' }) {
 //
 //    task copyJarFromAnotherModule(type: Copy) {
 //        // 从A模块复制编译出来的jar

@@ -1,0 +1,40 @@
+
+spring:
+  application:
+    name: ${app.id}
+  ## default profile
+  profiles:
+    active: win
+  ## Jackson config
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: GMT+8
+    default-property-inclusion: non_null
+  ## i18n message
+  messages:
+    basename: msg/messages
+    encoding: UTF-8
+## error translate
+messages:
+  error-code:
+    basename: msg/error-code
+  error-desc:
+    basename: msg/error-desc
+
+## Eureka 服务注册与发现 ##########################################################################################
+## 示例: 嵌入式启动Eureka Server并自注册(仅演示闭环).
+## 实际项目请按EurekaServerConfiguration和build.gradle注释独立部署Eureka Server,
+## 或替换为Consul(spring.cloud.consul.*) / Zookeeper(spring.cloud.zookeeper.*)等其他注册中心.
+eureka:
+  instance:
+    hostname: localhost
+    ## 缩短续约/过期时间, 便于演示快速发现(生产环境可用默认值30)
+    lease-renewal-interval-in-seconds: 5
+    lease-expiration-duration-in-seconds: 15
+  client:
+    ## 是否注册到注册中心 / 是否拉取服务列表
+    register-with-eureka: true
+    fetch-registry: true
+    registry-fetch-interval-seconds: 5
+    service-url:
+      defaultZone: http://localhost:8081/eureka/

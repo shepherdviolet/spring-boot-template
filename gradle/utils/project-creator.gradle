@@ -43,9 +43,9 @@ ext.project_creator = [
         // 需要创建的子工程清单
         'projects': [
                 // [KEY修改] 子工程路径
-                'web/app': [
+                'apps/app': [
                         // [VALUE修改] 原型路径
-                        'archetype_path': 'web/archetype',
+                        'archetype_path': 'apps/archetype-web',
                         'replace_context': [
                                 // [KEY/VALUE修改] 自定义参数
                                 // 包路径
@@ -53,13 +53,37 @@ ext.project_creator = [
                                 // 主类名
                                 'application_class': 'FooApplication',
                                 // app.id
-                                'app_id': 'foo'
+                                'app_id': 'foo',
+                                // 调用的service应用名 (需与service应用的app_id一致)
+                                'service_app_id': 'foo-service',
+                                // 依赖的模块子工程名(settings.json中的子工程名)
+                                'module_project': 'foo-core',
+                                // 模块的包路径(需与模块的java_package一致)
+                                'module_package': 'com.company.foo.core'
                         ]
                 ],
                 // [KEY修改] 子工程路径
-                'module/core': [
+                'apps/service': [
                         // [VALUE修改] 原型路径
-                        'archetype_path': 'module/archetype',
+                        'archetype_path': 'apps/archetype-service',
+                        'replace_context': [
+                                // [KEY/VALUE修改] 自定义参数
+                                // 包路径
+                                'java_package': 'com.company.foo.service',
+                                // 主类名
+                                'application_class': 'FooServiceApplication',
+                                // app.id
+                                'app_id': 'foo-service',
+                                // 依赖的模块子工程名(settings.json中的子工程名)
+                                'module_project': 'foo-core',
+                                // 模块的包路径(需与模块的java_package一致)
+                                'module_package': 'com.company.foo.core'
+                        ]
+                ],
+                // [KEY修改] 子工程路径
+                'modules/core': [
+                        // [VALUE修改] 原型路径
+                        'archetype_path': 'modules/archetype-module',
                         'replace_context': [
                                 // [KEY/VALUE修改] 自定义参数
                                 // 包路径
