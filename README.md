@@ -16,16 +16,6 @@
 
 * Spring及第三方组件的使用示例: [apps/sample/src/main/java/com/github/shepherdviolet/sample/samples](https://github.com/shepherdviolet/spring-boot-template/tree/master/apps/sample/src/main/java/com/github/shepherdviolet/sample/samples)
 
-## RPC示例 (闭环)
-
-* 方案: `@HttpExchange`接口 + `RestClient` + `@LoadBalanced` + Eureka服务注册与发现 (RPC接口声明放在`archetype-module`的api包中, web/service共同依赖)
-* `archetype`条线: 先启动`archetype-service`(端口8081, 嵌入式Eureka Server + 提供RPC服务), 再启动`archetype-web`(端口8080)
-  * 页面: http://localhost:8080/home
-  * GET测试: http://localhost:8080/get?param=hello (通过Eureka服务发现调用service的`/rpc/hello`)
-* `sample`条线: 启动`sample`(端口8000, 嵌入式Eureka Server)
-  * http://localhost:8000/samples/rpc/client/hello?name=hello (本工程HTTP接口 -> 服务发现 -> 调用本工程RPC服务)
-* 生产环境请注释/移除嵌入式Eureka Server及其`@EnableEurekaServer`配置, 独立部署Eureka Server, 或切换Consul/Zookeeper等其他注册中心(模板配置中已留注释)
-
 <br>
 <br>
 
@@ -92,23 +82,17 @@ ext.project_creator = [
         // 需要创建的子工程清单
         'projects': [
                 // [KEY修改] 子工程路径
-                'apps/app': [
+                'apps/web': [
                         // [VALUE修改] 原型路径
                         'archetype_path': 'apps/archetype-web',
                         'replace_context': [
                                 // [KEY/VALUE修改] 自定义参数
                                 // 包路径
-                                'java_package': 'com.company.foo.app',
+                                'java_package': 'com.company.foo.web',
                                 // 主类名
-                                'application_class': 'FooApplication',
+                                'application_class': 'FooWebApplication',
                                 // app.id
-                                'app_id': 'foo',
-                                // 调用的service应用名 (需与service应用的app_id一致)
-                                'service_app_id': 'foo-service',
-                                // 依赖的模块子工程名(settings.json中的子工程名)
-                                'module_project': 'foo-core',
-                                // 模块的包路径(需与模块的java_package一致)
-                                'module_package': 'com.company.foo.core'
+                                'app_id': 'foo-web'
                         ]
                 ],
                 // [KEY修改] 子工程路径
@@ -122,11 +106,7 @@ ext.project_creator = [
                                 // 主类名
                                 'application_class': 'FooServiceApplication',
                                 // app.id
-                                'app_id': 'foo-service',
-                                // 依赖的模块子工程名(settings.json中的子工程名)
-                                'module_project': 'foo-core',
-                                // 模块的包路径(需与模块的java_package一致)
-                                'module_package': 'com.company.foo.core'
+                                'app_id': 'foo-service'
                         ]
                 ],
                 // [KEY修改] 子工程路径

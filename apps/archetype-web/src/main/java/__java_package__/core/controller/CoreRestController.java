@@ -1,11 +1,11 @@
 // <replace-by> package ${java_package}.core.controller;
 package __java_package__.core.controller;
 
-// <replace-by> import ${module_package}.api.RpcApi;
+// <replace-by> import ${java_package}.api.RpcApi;
 import __java_package__.api.RpcApi;
-// <replace-by> import ${module_package}.infra.error.HttpStatusException;
+// <replace-by> import ${java_package}.infra.error.HttpStatusException;
 import __java_package__.infra.error.HttpStatusException;
-// <replace-by> import ${module_package}.infra.error.RejectException;
+// <replace-by> import ${java_package}.infra.error.RejectException;
 import __java_package__.infra.error.RejectException;
 import com.github.shepherdviolet.glacimon.java.x.trace.Trace;
 import org.slf4j.Logger;

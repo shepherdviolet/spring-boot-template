@@ -1,7 +1,7 @@
 // <replace-by> package ${java_package}.core.controller;
 package __java_package__.core.controller;
 
-// <replace-by> import ${module_package}.api.RpcApi;
+// <replace-by> import ${java_package}.api.RpcApi;
 import __java_package__.api.RpcApi;
 import com.github.shepherdviolet.glacimon.java.x.trace.Trace;
 import org.springframework.beans.factory.annotation.Value;

@@ -7,7 +7,7 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 @SpringBootApplication(
         scanBasePackages = {
-                // <replace-by>                 "${module_package}.infra.config",
+                // <replace-by>                 "${java_package}.infra.config",
                 "__java_package__.infra.config",
                 // <replace-by>                 "${java_package}.core.config",
                 "__java_package__.core.config",

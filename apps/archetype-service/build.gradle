@@ -2,7 +2,7 @@
 dependencies {
 
     // 公共模块(api/utils/公共infra代码)
-    // <replace-by>     implementation project(':${module_project}')
+    // <replace-by>     //implementation project(':依赖的模块')
     implementation project(':archetype-module')
 
     implementation "ch.qos.logback:logback-classic:$version_logback"

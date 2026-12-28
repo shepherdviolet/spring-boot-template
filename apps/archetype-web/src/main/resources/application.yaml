@@ -28,9 +28,9 @@ messages:
     basename: msg/error-desc
 
 ## RPC #############################################################################################################
-## 通过服务名调用Service应用, 服务名=service应用的spring.application.name
+## 通过服务名调用目标应用, 服务名=目标应用的spring.application.name
 rpc:
-  # <replace-by>   service-url: http://${service_app_id}
+  # <replace-by>   service-url: http://目标应用的spring.application.name
   service-url: http://archetype-service
 
 ## Eureka 服务注册与发现(客户端) ####################################################################################
