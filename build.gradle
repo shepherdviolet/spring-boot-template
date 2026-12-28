@@ -101,6 +101,12 @@ tasks.register('allDependencies') {
     dependsOn subprojects.collect { it.path + ':dependencies' }
 }
 
+// delete root 'build' when cleaning
+tasks.register('clean', Delete) {
+    group = 'build'
+    delete rootProject.layout.buildDirectory
+}
+
 // 子工程通用配置
 apply from: 'build-common.gradle'
 
