@@ -5,31 +5,6 @@
 app:
   id: sample
 
-## RPC
-rpc:
-  ## 服务发现方式调用本工程的RPC服务(服务名=spring.application.name)
-  service-url: http://sample
-
-## Eureka 服务注册与发现 ##################################################################################
-## 示例: 本工程嵌入式启动Eureka Server并自注册(自闭环演示)
-## 实际项目建议独立部署Eureka Server; 也可替换为Consul/Zookeeper等其他注册中心
-eureka:
-  instance:
-    hostname: localhost
-    ## 缩短续约/过期时间, 便于示例演示快速发现
-    lease-renewal-interval-in-seconds: 5
-    lease-expiration-duration-in-seconds: 15
-  client:
-    register-with-eureka: true
-    fetch-registry: true
-    ## 缩短刷新间隔, 自闭环演示时服务注册后能尽快被发现
-    registry-fetch-interval-seconds: 2
-    service-url:
-      defaultZone: http://localhost:8000/eureka/
-  server:
-    ## 示例环境关闭自我保护, 便于实例下线后快速剔除
-    enable-self-preservation: false
-
 ## Apollo
 #apollo:
 #  bootstrap:
@@ -297,6 +272,31 @@ glacispring:
 #      default-charset: UTF-8
 #    ez-sentinel:
 #      rule-data: classpath:config/samples/sentinel/rules.json
+
+############################################################################################################
+
+## RPC
+rpc:
+  ## 服务发现方式调用本工程的RPC服务(服务名=spring.application.name)
+  service-url: http://sample
+
+## Eureka: Service Registration and Discovery
+eureka:
+  instance:
+    hostname: localhost
+    ## 缩短续约/过期时间, 便于示例演示快速发现
+    lease-renewal-interval-in-seconds: 5
+    lease-expiration-duration-in-seconds: 15
+  client:
+    register-with-eureka: true
+    fetch-registry: true
+    ## 缩短刷新间隔, 自闭环演示时服务注册后能尽快被发现
+    registry-fetch-interval-seconds: 2
+    service-url:
+      defaultZone: http://localhost:8000/eureka/
+  server:
+    ## 示例环境关闭自我保护, 便于实例下线后快速剔除
+    enable-self-preservation: false
 
 ############################################################################################################
 
