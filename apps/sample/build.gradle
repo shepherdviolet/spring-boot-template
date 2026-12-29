@@ -39,12 +39,6 @@ dependencies {
     //WebConfiguration中的Tomcat调优代码编译依赖(仅编译期, 运行时容器仍由 starter-web / starter-jetty 决定; 切换Jetty时保留它)
     compileOnly "org.springframework.boot:spring-boot-starter-tomcat:$version_spring_boot"
 
-    // RPC: 服务注册与发现客户端(Eureka) + 客户端负载均衡
-    implementation "org.springframework.cloud:spring-cloud-starter-netflix-eureka-client"
-    implementation "org.springframework.cloud:spring-cloud-starter-loadbalancer"
-    // 示例: 嵌入式启动Eureka Server(本工程自闭环演示), 实际项目请改为独立部署Eureka Server, 或替换为Consul/Zookeeper等其他注册中心
-    implementation "org.springframework.cloud:spring-cloud-starter-netflix-eureka-server"
-
     //Spring boot others
     implementation "org.springframework.boot:spring-boot-starter-aspectj:$version_spring_boot" //AOP (Boot4: spring-boot-starter-aop 更名为 spring-boot-starter-aspectj)
     implementation "org.springframework.boot:spring-boot-starter-actuator:$version_spring_boot" //Actuator
@@ -56,6 +50,14 @@ dependencies {
     //本示例中默认禁用, 如需开启: 在BootApplication中, 注释掉exclude里两个Security相关的自动配置类(默认被排除了), 解除scanBasePackages里一个security包名的注释
     //启用后, POSTMAN中可以设置Auth-Basic Auth来输入用户名密码, 访问本WEB工程
     implementation "org.springframework.boot:spring-boot-starter-security:$version_spring_boot"
+
+    //Spring Could RPC///////////////////////////////////////////////////////////////////////////////
+
+    // RPC: 服务注册与发现客户端(Eureka) + 客户端负载均衡
+    implementation "org.springframework.cloud:spring-cloud-starter-netflix-eureka-client"
+    implementation "org.springframework.cloud:spring-cloud-starter-loadbalancer"
+    // Eureka Server (演示用): 嵌入式启动Eureka Server(本工程自闭环演示), 实际项目请改为独立部署Eureka Server, 或替换为Consul/Zookeeper等其他注册中心
+    implementation "org.springframework.cloud:spring-cloud-starter-netflix-eureka-server"
 
     //Spring Boot Admin///////////////////////////////////////////////////////////////////////////////
 
