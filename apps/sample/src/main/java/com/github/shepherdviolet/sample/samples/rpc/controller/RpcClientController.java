@@ -3,8 +3,10 @@ package com.github.shepherdviolet.sample.samples.rpc.controller;
 import com.github.shepherdviolet.glacimon.java.collections.LambdaBuildable;
 import com.github.shepherdviolet.sample.samples.rpc.api.FooApi;
 import com.github.shepherdviolet.sample.samples.rpc.api.pojo.FooHistoryRequest;
+import com.github.shepherdviolet.sample.samples.rpc.api.pojo.FooHistoryResponse;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.util.Map;
@@ -34,12 +36,12 @@ public class RpcClientController implements LambdaBuildable {
      * http://localhost:8000/samples/rpc/client/history?id=001
      */
     @RequestMapping("/history")
-    public Map<String, Object> history(@RequestParam(required = false) String id) {
+    public @ResponseBody FooHistoryResponse history(@RequestParam(required = false) String id) {
         return fooApi.history(buildObject(() -> {
             FooHistoryRequest request = new FooHistoryRequest();
             request.setId(id);
             return request;
-        })).getHistory();
+        }));
     }
 
 }
