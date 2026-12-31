@@ -283,19 +283,33 @@ rpc:
 ## Eureka: Service Registration and Discovery
 eureka:
   instance:
-    hostname: localhost
-    ## 缩短续约/过期时间, 便于示例演示快速发现
-    lease-renewal-interval-in-seconds: 5
+    ## 本实例对外宣告的地址 (供其他节点访问)
+    hostname: 127.0.0.1
+    ## 客户端多久向服务端续约一次, 默认 30 秒
+    lease-renewal-interval-in-seconds: 6
+    ## 服务端多久收不到续约就认为实例过期, 默认 90 秒
     lease-expiration-duration-in-seconds: 15
   client:
+    ## 将实例注册到 Eureka
     register-with-eureka: true
+    ## 从 Eureka 拉取服务注册表到本地缓存
     fetch-registry: true
-    ## 缩短刷新间隔, 自闭环演示时服务注册后能尽快被发现
+    ## 多久刷新一次本地服务列表, 默认 30 秒
     registry-fetch-interval-seconds: 2
+    ## Eureka Server 地址
     service-url:
       defaultZone: http://localhost:8000/eureka/
+#    ## 本实例属于哪个 region, 默认 default
+#    region: region-a
+#    ## region-a 这个区域下有两个 Zone, 优先用 zone-a
+#    availability-zones:
+#      region-a: zone-a,zone-b
+#    ## 每个 zone 的 Eureka Server 地址
+#    service-url:
+#      zone-a: http://eureka-a1:8761/eureka/,http://eureka-a2:8761/eureka/
+#      zone-b: http://eureka-b1:8761/eureka/
   server:
-    ## 示例环境关闭自我保护, 便于实例下线后快速剔除
+    ## sample 示例项目关闭自我保护, 便于实例下线后快速剔除 (生产不用配这个)
     enable-self-preservation: false
 
 ############################################################################################################
