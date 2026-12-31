@@ -33,13 +33,13 @@ public class RpcClientController implements LambdaBuildable {
     /**
      * http://localhost:8000/samples/rpc/client/history?id=001
      */
-//    @RequestMapping("/history")
-//    public Map<String, Object> history(@RequestParam(required = false) String id) {
-//        return fooApi.history(buildObject(() -> {
-//            FooHistoryRequest request = new FooHistoryRequest();
-//            request.setId(id);
-//            return request;
-//        })).getHistory();
-//    }
+    @RequestMapping("/history")
+    public Map<String, Object> history(@RequestParam(required = false) String id) {
+        return fooApi.history(buildObject(() -> {
+            FooHistoryRequest request = new FooHistoryRequest();
+            request.setId(id);
+            return request;
+        })).getHistory();
+    }
 
 }

@@ -21,20 +21,30 @@ messages:
   error-desc:
     basename: msg/error-desc
 
-## Eureka 服务注册与发现 ##########################################################################################
-## 示例: 嵌入式启动Eureka Server并自注册(仅演示闭环).
+## Eureka: Service Registration and Discovery #####################################################################
+## 示例: 嵌入式启动Eureka Server并自注册(自闭环演示用).
+## 注: 嵌入式自闭环时, 客户端首次拉取注册表可能早于Server就绪而打印一次Connection refused WARN,
+## 随后会自动重试成功, 属于正常现象; 实际项目独立部署Eureka Server不会出现.
 ## 实际项目请按EurekaServerConfiguration和build.gradle注释独立部署Eureka Server,
 ## 或替换为Consul(spring.cloud.consul.*) / Zookeeper(spring.cloud.zookeeper.*)等其他注册中心.
 eureka:
   instance:
-    hostname: localhost
-    ## 缩短续约/过期时间, 便于演示快速发现(生产环境可用默认值30)
-    lease-renewal-interval-in-seconds: 5
+    ## 本实例对外宣告的地址 (供其他节点访问), 对外宣告的服务名为 ${spring.application.name}
+    hostname: 127.0.0.1
+    ## 客户端多久向服务端续约一次, 默认 30 秒
+    lease-renewal-interval-in-seconds: 6
+    ## 服务端多久收不到续约就认为实例过期, 默认 90 秒
     lease-expiration-duration-in-seconds: 15
   client:
-    ## 是否注册到注册中心 / 是否拉取服务列表
+    ## 将实例注册到 Eureka
     register-with-eureka: true
+    ## 从 Eureka 拉取服务注册表到本地缓存
     fetch-registry: true
-    registry-fetch-interval-seconds: 5
+    ## 多久刷新一次本地服务列表, 默认 30 秒
+    registry-fetch-interval-seconds: 2
+    ## Eureka Server 地址
     service-url:
-      defaultZone: http://localhost:8081/eureka/
+      defaultZone: http://127.0.0.1:8081/eureka/
+  server:
+    ## 示例项目关闭自我保护, 便于实例下线后快速剔除 (生产不用配这个)
+    enable-self-preservation: false

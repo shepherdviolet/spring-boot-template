@@ -28,20 +28,22 @@ messages:
     basename: msg/error-desc
 
 ## RPC #############################################################################################################
-## 通过服务名调用目标应用, 服务名=目标应用的spring.application.name
-rpc:
-  # <replace-by>   service-url: http://目标应用的spring.application.name
-  service-url: http://archetype-service
+## RPC客户端通过 @HttpService 注解声明(见 core.config.RpcConfiguration), 无需在此配置服务地址.
+## 如需调整目标服务, 修改 @HttpService 的 name 属性, 格式: http://目标应用的spring.application.name
 
-## Eureka 服务注册与发现(客户端) ####################################################################################
+## Eureka: Service Registration and Discovery (客户端) #############################################################
 ## 示例使用Eureka, 实际可切换为Consul/Zookeeper等其他注册中心(见build.gradle注释)
 eureka:
   instance:
-    hostname: localhost
+    ## 本实例对外宣告的地址 (供其他节点访问), 对外宣告的服务名为 ${spring.application.name}
+    hostname: 127.0.0.1
   client:
+    ## 将实例注册到 Eureka
     register-with-eureka: true
+    ## 从 Eureka 拉取服务注册表到本地缓存
     fetch-registry: true
-    ## 缩短刷新间隔, 便于演示快速发现服务(生产环境可用默认值30)
-    registry-fetch-interval-seconds: 5
+    ## 多久刷新一次本地服务列表, 默认 30 秒
+    registry-fetch-interval-seconds: 2
+    ## Eureka Server 地址
     service-url:
-      defaultZone: http://localhost:8081/eureka/
+      defaultZone: http://127.0.0.1:8081/eureka/

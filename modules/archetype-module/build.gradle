@@ -4,6 +4,10 @@ dependencies {
 
     // 公共基础设施(infra)与RPC接口声明所需依赖 (版本由build-common中的Spring Boot BOM统一管理)
     api "org.springframework.boot:spring-boot-starter-webmvc:$version_spring_boot"
+
+    // RPC客户端自动注册(@HttpService)需要 @LoadBalanced (spring-cloud-commons)
+    api platform("org.springframework.cloud:spring-cloud-dependencies:$version_spring_cloud")
+    api "org.springframework.cloud:spring-cloud-commons"
     api "ch.qos.logback:logback-classic:$version_logback"
     api "com.github.shepherdviolet.glacimon:glacispring-common"
     api "com.github.shepherdviolet.glacimon:glacijava-trace"

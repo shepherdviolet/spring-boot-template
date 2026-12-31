@@ -4,6 +4,7 @@ import com.github.shepherdviolet.glacimon.java.collections.LambdaBuildable;
 import com.github.shepherdviolet.sample.samples.rpc.api.FooApi;
 import com.github.shepherdviolet.sample.samples.rpc.api.pojo.FooHistoryRequest;
 import com.github.shepherdviolet.sample.samples.rpc.api.pojo.FooHistoryResponse;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -23,15 +24,15 @@ public class FooService implements FooApi, LambdaBuildable {
         });
     }
 
-//    @Override
-//    public FooHistoryResponse history(FooHistoryRequest fooHistoryRequest) {
-//        FooHistoryResponse fooHistoryResponse = new FooHistoryResponse();
-//        fooHistoryResponse.setCode("ok");
-//        fooHistoryResponse.setHistory(buildHashMap(m -> {
-//            m.put("1", "123456");
-//            m.put("2", "789012");
-//        }));
-//        return fooHistoryResponse;
-//    }
+    @Override
+    public FooHistoryResponse history(@RequestBody FooHistoryRequest fooHistoryRequest) {
+        FooHistoryResponse fooHistoryResponse = new FooHistoryResponse();
+        fooHistoryResponse.setCode("ok");
+        fooHistoryResponse.setHistory(buildHashMap(m -> {
+            m.put("1", "123456");
+            m.put("2", "789012");
+        }));
+        return fooHistoryResponse;
+    }
 
 }

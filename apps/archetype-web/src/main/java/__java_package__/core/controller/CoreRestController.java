@@ -3,14 +3,16 @@ package __java_package__.core.controller;
 
 // <replace-by> import ${java_package}.api.RpcApi;
 import __java_package__.api.RpcApi;
+// <replace-by> import ${java_package}.api.pojo.RpcHistoryRequest;
+import __java_package__.api.pojo.RpcHistoryRequest;
 // <replace-by> import ${java_package}.infra.error.HttpStatusException;
 import __java_package__.infra.error.HttpStatusException;
 // <replace-by> import ${java_package}.infra.error.RejectException;
 import __java_package__.infra.error.RejectException;
+import com.github.shepherdviolet.glacimon.java.collections.LambdaBuildable;
 import com.github.shepherdviolet.glacimon.java.x.trace.Trace;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.HashMap;
@@ -25,12 +27,14 @@ import __java_package__.Stub;
  * @author foo
  */
 @RestController
-public class CoreRestController {
+public class CoreRestController implements LambdaBuildable {
 
-    private Logger logger = LoggerFactory.getLogger(getClass());
+    private final Logger logger = LoggerFactory.getLogger(getClass());
+    private final RpcApi rpcApi;
 
-    @Autowired
-    private RpcApi rpcApi;
+    public CoreRestController(RpcApi rpcApi) {
+        this.rpcApi = rpcApi;
+    }
 
     /**
      * GET请求示例, 通过服务发现(Eureka)调用Service应用的RPC接口
@@ -38,16 +42,29 @@ public class CoreRestController {
      */
     @RequestMapping("/get")
     public Map<String, Object> get(@RequestParam(required = false) String param) {
-        Map<String, Object> responseMap = new HashMap<>(16);
-        responseMap.put("code", "ok");
-        responseMap.put("description", "ok");
-        responseMap.put("traceId", Trace.getTraceId());
-        responseMap.put("param", param);
-        // 通过RestClient + @LoadBalanced + 服务发现调用Service应用(服务名: archetype-service)
-        responseMap.put("rpcResult", rpcApi.hello(param));
-        // <replace-by>         // Remove me
-        responseMap.put("stub", Stub.stub());
-        return responseMap;
+        return buildHashMap(m -> {
+            m.put("code", "ok");
+            m.put("description", "ok");
+            m.put("traceId", Trace.getTraceId());
+            m.put("param", param);
+            // 通过RestClient + @LoadBalanced + 服务发现调用Service应用(服务名: archetype-service)
+            m.put("rpcResult", rpcApi.hello(param));
+            // <replace-by>         // Remove me
+            m.put("stub", Stub.stub());
+        });
+    }
+
+    /**
+     * POST请求示例: 通过服务发现(Eureka)调用Service应用的RPC接口, 请求/响应均为POJO(JSON)
+     * http://localhost:8080/history?id=001
+     */
+    @RequestMapping("/history")
+    public Map<String, Object> history(@RequestParam(required = false) String id) {
+        return rpcApi.history(buildObject(() -> {
+            RpcHistoryRequest request = new RpcHistoryRequest();
+            request.setId(id);
+            return request;
+        })).getHistory();
     }
 
     /**
