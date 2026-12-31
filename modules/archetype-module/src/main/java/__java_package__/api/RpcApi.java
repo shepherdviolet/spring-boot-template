@@ -19,6 +19,6 @@ public interface RpcApi {
      * GET请求示例
      */
     @GetExchange("/hello")
-    Map<String, Object> hello(@RequestParam(value = "name", required = false) String name);
+    Map<String, Object> hello(@RequestParam(value = "arg1", required = false) String name);
 
 }

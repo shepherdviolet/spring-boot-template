@@ -275,15 +275,10 @@ glacispring:
 
 ############################################################################################################
 
-## RPC
-rpc:
-  ## 服务发现方式调用本工程的RPC服务(服务名=spring.application.name)
-  service-url: http://sample
-
 ## Eureka: Service Registration and Discovery
 eureka:
   instance:
-    ## 本实例对外宣告的地址 (供其他节点访问)
+    ## 本实例对外宣告的地址 (供其他节点访问), 对外宣告的服务名为 ${spring.application.name}
     hostname: 127.0.0.1
     ## 客户端多久向服务端续约一次, 默认 30 秒
     lease-renewal-interval-in-seconds: 6
@@ -298,7 +293,7 @@ eureka:
     registry-fetch-interval-seconds: 2
     ## Eureka Server 地址
     service-url:
-      defaultZone: http://localhost:8000/eureka/
+      defaultZone: http://127.0.0.1:8000/eureka/
 #    ## 本实例属于哪个 region, 默认 default
 #    region: region-a
 #    ## region-a 这个区域下有两个 Zone, 优先用 zone-a

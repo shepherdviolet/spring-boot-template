@@ -28,7 +28,7 @@ public class CoreRpcController implements RpcApi {
      * http://localhost:8081/rpc/hello?name=hello
      */
     @Override
-    public Map<String, Object> hello(@RequestParam(value = "name", required = false) String name) {
+    public Map<String, Object> hello(@RequestParam(value = "arg1", required = false) String name) {
         Map<String, Object> responseMap = new HashMap<>(8);
         responseMap.put("code", "ok");
         responseMap.put("description", "Hello, " + (name == null ? "World" : name));
