@@ -16,7 +16,7 @@ import org.springframework.web.client.RestClient;
  */
 @Configuration
 @HttpService(
-        // <replace-by>         name = "http://目标应用的spring.application.name",
+        // <replace-by>         name = "http://这里改成目标应用的spring.application.name",
         name = "http://archetype-service",
         apis = {
                 FooApi.class,

@@ -142,6 +142,8 @@ apply from: 'gradle/utils/project-creator.gradle'
 }
 ```
 
+* 全局搜索`这里改成`, 改成正确的值
+
 * Done! 删除此前`build.gradle`末尾添加的内容
 
 * `P.S.想要了解更多请查看gradle/utils/project-creator.gradle`
