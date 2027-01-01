@@ -1,9 +1,9 @@
 // <replace-by> package ${java_package}.core.config;
 package __java_package__.core.config;
 
-// <replace-by> import ${java_package}.api.FooApi;
+// <replace-by> import 这里改成API模块的包名.api.FooApi;
 import __java_package__.api.FooApi;
-// <replace-by> import ${java_package}.infra.httpserv.HttpService;
+// <replace-by> import 这里改成基础模块的包名.infra.httpserv.HttpService;
 import __java_package__.infra.httpserv.HttpService;
 import org.springframework.cloud.client.loadbalancer.LoadBalanced;
 import org.springframework.context.annotation.Bean;
