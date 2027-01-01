@@ -1,11 +1,11 @@
 // <replace-by> package ${java_package}.core.service;
 package __java_package__.core.service;
 
-// <replace-by> import ${java_package}.api.FooApi;
+// <replace-by> import 这里改成API模块的包名.api.FooApi;
 import __java_package__.api.FooApi;
-// <replace-by> import ${java_package}.api.pojo.FooHistoryRequest;
+// <replace-by> import 这里改成API模块的包名.api.pojo.FooHistoryRequest;
 import __java_package__.api.pojo.FooHistoryRequest;
-// <replace-by> import ${java_package}.api.pojo.FooHistoryResponse;
+// <replace-by> import 这里改成API模块的包名.api.pojo.FooHistoryResponse;
 import __java_package__.api.pojo.FooHistoryResponse;
 import com.github.shepherdviolet.glacimon.java.collections.LambdaBuildable;
 import com.github.shepherdviolet.glacimon.java.x.trace.Trace;

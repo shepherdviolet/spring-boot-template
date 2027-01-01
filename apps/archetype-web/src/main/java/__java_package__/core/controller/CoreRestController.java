@@ -1,15 +1,15 @@
 // <replace-by> package ${java_package}.core.controller;
 package __java_package__.core.controller;
 
-// <replace-by> import ${java_package}.api.FooApi;
+// <replace-by> import 这里改成API模块的包名.api.FooApi;
 import __java_package__.api.FooApi;
-// <replace-by> import ${java_package}.api.pojo.FooHistoryRequest;
+// <replace-by> import 这里改成API模块的包名.api.pojo.FooHistoryRequest;
 import __java_package__.api.pojo.FooHistoryRequest;
-// <replace-by> import ${java_package}.api.pojo.FooHistoryResponse;
+// <replace-by> import 这里改成API模块的包名.api.pojo.FooHistoryResponse;
 import __java_package__.api.pojo.FooHistoryResponse;
-// <replace-by> import ${java_package}.infra.error.HttpStatusException;
+// <replace-by> import 这里改成基础模块的包名.infra.error.HttpStatusException;
 import __java_package__.infra.error.HttpStatusException;
-// <replace-by> import ${java_package}.infra.error.RejectException;
+// <replace-by> import 这里改成基础模块的包名.infra.error.RejectException;
 import __java_package__.infra.error.RejectException;
 import com.github.shepherdviolet.glacimon.java.collections.LambdaBuildable;
 import com.github.shepherdviolet.glacimon.java.x.trace.Trace;

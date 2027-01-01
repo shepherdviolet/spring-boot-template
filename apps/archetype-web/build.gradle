@@ -2,7 +2,7 @@
 // 依赖, java工程只能用implementation, java-library工程能用api和implementation
 dependencies {
 
-    // <replace-by>     //implementation project(':依赖的模块')
+    // <replace-by>     implementation project(':这里改成需要依赖的子模块名')
     implementation project(':archetype-module')
 
     implementation "ch.qos.logback:logback-classic:$version_logback"
