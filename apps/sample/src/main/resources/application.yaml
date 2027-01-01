@@ -266,7 +266,8 @@ glacispring:
   ## Helpers
 #  helper:
 #    rocketmq:
-#      namesrv: host1:9876;host2:9876
+#      namesrv: localhost:9876
+#      #namesrv: host1:9876;host2:9876
 #      print-message-when-exception: true
 #      print-message-when-reconsume: true
 #      default-charset: UTF-8
@@ -294,15 +295,7 @@ eureka:
     ## Eureka Server 地址. 注意! 连独立部署的Eureka时, 一定要删掉 @EnableEurekaServer 注解 和 spring-cloud-starter-netflix-eureka-server 依赖
     service-url:
       defaultZone: http://127.0.0.1:8000/eureka/
-#    ## 本实例属于哪个 region, 默认 default
-#    region: region-a
-#    ## region-a 这个区域下有两个 Zone, 优先用 zone-a
-#    availability-zones:
-#      region-a: zone-a,zone-b
-#    ## 每个 zone 的 Eureka Server 地址
-#    service-url:
-#      zone-a: http://eureka-a1:8761/eureka/,http://eureka-a2:8761/eureka/
-#      zone-b: http://eureka-b1:8761/eureka/
+#      defaultZone: http://localhost:8761/eureka/,http://localhost:8762/eureka/
   server:
     ## sample 示例项目关闭自我保护, 便于实例下线后快速剔除 (生产不用配这个)
     enable-self-preservation: false
@@ -312,7 +305,8 @@ eureka:
 ## RocketMQ config, rocketmq-spring-boot-starter, optional
 ## https://github.com/apache/rocketmq-spring
 #rocketmq:
-#  name-server: host1:9876;host2:9876
+#  name-server: localhost:9876
+#  #name-server: host1:9876;host2:9876
 #  producer:
 #    group: starter-producer
 #    send-message-timeout: 30000
@@ -327,9 +321,10 @@ eureka:
 ## Redis (Lettuce) config, optional
 #redis:
 #  enabled: true
-#  uri: redis://127.0.0.1:6379
+#  #uri: redis://127.0.0.1:6379
 #  #uri: redis://host1:6379,redis://host2:6379,redis://host3:6379
 #  #uri: redis://password@host1:6379,redis://password@host2:6379,redis://password@host3:6379
+#  uri: redis-sentinel://localhost:26379,localhost:26380,localhost:26381/?sentinelMasterId=mymaster
 #  #uri: redis-sentinel://password@host1:26379,host2:26379,host3:26379/?sentinelMasterId=mymaster
 
 ############################################################################################################

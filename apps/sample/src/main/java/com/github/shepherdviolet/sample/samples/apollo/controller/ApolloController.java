@@ -26,9 +26,10 @@ public class ApolloController {
     /**
      * http://localhost:8000/apollo/refreshable?key=key1
      *
-     * 1.在Apollo上新建一个应用, app.id为: sample
-     * 2.然后在application配置里, 添加前缀为"prefix1."的参数, 例如: prefix1.aaa
-     * 3.请求: http://localhost:8000/apollo/refreshable?key=aaa
+     * 0.添加启动参数-Denv (必须), 放开apollo依赖注释, 放开BootApplication里的apollo, 放开application.yaml里的apollo, 按需修改apollo-env.properties
+     * 1.在Apollo上新建一个应用, app.id为sample, cluster为default, namespace为application
+     * 2.然后在application配置里, 添加前缀为"prefix1."的参数, 例如: prefix1.key1
+     * 3.请求: http://localhost:8000/apollo/refreshable?key=key1
      */
     @RequestMapping("/refreshable")
     public String service1(@RequestParam String key){
