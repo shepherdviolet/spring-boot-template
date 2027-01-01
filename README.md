@@ -133,7 +133,7 @@ apply from: 'gradle/utils/project-creator.gradle'
 ```text
 {
   "apps": {
-    "foo-app": "apps/app",
+    "foo-web": "apps/web",
     "foo-service": "apps/service"
   },
   "modules": {
