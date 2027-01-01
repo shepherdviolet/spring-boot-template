@@ -5,6 +5,8 @@ package __java_package__.core.controller;
 import __java_package__.api.RpcApi;
 // <replace-by> import ${java_package}.api.pojo.RpcHistoryRequest;
 import __java_package__.api.pojo.RpcHistoryRequest;
+// <replace-by> import ${java_package}.api.pojo.RpcHistoryResponse;
+import __java_package__.api.pojo.RpcHistoryResponse;
 // <replace-by> import ${java_package}.infra.error.HttpStatusException;
 import __java_package__.infra.error.HttpStatusException;
 // <replace-by> import ${java_package}.infra.error.RejectException;
@@ -17,9 +19,6 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.HashMap;
 import java.util.Map;
-
-// <replace-by> // Remove me
-import __java_package__.Stub;
 
 /**
  * RestController
@@ -47,10 +46,7 @@ public class CoreRestController implements LambdaBuildable {
             m.put("description", "ok");
             m.put("traceId", Trace.getTraceId());
             m.put("param", param);
-            // 通过RestClient + @LoadBalanced + 服务发现调用Service应用(服务名: archetype-service)
             m.put("rpcResult", rpcApi.hello(param));
-            // <replace-by>         // Remove me
-            m.put("stub", Stub.stub());
         });
     }
 
@@ -59,12 +55,12 @@ public class CoreRestController implements LambdaBuildable {
      * http://localhost:8080/history?id=001
      */
     @RequestMapping("/history")
-    public Map<String, Object> history(@RequestParam(required = false) String id) {
+    public @ResponseBody RpcHistoryResponse history(@RequestParam(required = false) String id) {
         return rpcApi.history(buildObject(() -> {
             RpcHistoryRequest request = new RpcHistoryRequest();
             request.setId(id);
             return request;
-        })).getHistory();
+        }));
     }
 
     /**

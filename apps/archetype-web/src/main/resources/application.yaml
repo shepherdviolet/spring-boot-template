@@ -27,12 +27,8 @@ messages:
   error-desc:
     basename: msg/error-desc
 
-## RPC #############################################################################################################
-## RPC客户端通过 @HttpService 注解声明(见 core.config.RpcConfiguration), 无需在此配置服务地址.
-## 如需调整目标服务, 修改 @HttpService 的 name 属性, 格式: http://目标应用的spring.application.name
-
 ## Eureka: Service Registration and Discovery (客户端) #############################################################
-## 示例使用Eureka, 实际可切换为Consul/Zookeeper等其他注册中心(见build.gradle注释)
+
 eureka:
   instance:
     ## 本实例对外宣告的地址 (供其他节点访问), 对外宣告的服务名为 ${spring.application.name}

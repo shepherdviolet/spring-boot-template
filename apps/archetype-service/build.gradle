@@ -1,7 +1,6 @@
 // 依赖, java工程只能用implementation, java-library工程能用api和implementation
 dependencies {
 
-    // 公共模块(api/utils/公共infra代码)
     // <replace-by>     //implementation project(':依赖的模块')
     implementation project(':archetype-module')
 
@@ -11,11 +10,10 @@ dependencies {
     implementation "org.springframework.boot:spring-boot-starter-actuator"
     implementation "org.springframework.boot:spring-boot-starter-validation" //Spring 2.3.3+ required
 
-    // RPC: 服务注册与发现客户端 (Eureka)
+    // RPC: 服务注册与发现客户端(Eureka) + 客户端负载均衡
     implementation "org.springframework.cloud:spring-cloud-starter-netflix-eureka-client"
-    // 示例: 嵌入式启动Eureka Server. 实际项目请注释/移除此依赖和 EurekaServerConfiguration,
-    // 改为独立部署Eureka Server, 或替换为其他注册中心:
-    // Consul -> spring-cloud-starter-consul-discovery, Zookeeper -> spring-cloud-starter-zookeeper-discovery
+    implementation "org.springframework.cloud:spring-cloud-starter-loadbalancer"
+    // Eureka Server (演示用): 嵌入式启动Eureka Server, 实际项目请改为独立部署Eureka Server/Consul/Zookeeper
     implementation "org.springframework.cloud:spring-cloud-starter-netflix-eureka-server"
 
     implementation "com.github.shepherdviolet.glacimon:glacispring-common"
