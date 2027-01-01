@@ -4,7 +4,7 @@ package __java_package__.api.pojo;
 /**
  * RPC历史查询请求示例 (POJO)
  */
-public class RpcHistoryRequest {
+public class FooHistoryRequest {
 
     private String id;
 

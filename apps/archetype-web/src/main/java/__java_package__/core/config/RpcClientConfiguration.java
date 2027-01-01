@@ -1,8 +1,8 @@
 // <replace-by> package ${java_package}.core.config;
 package __java_package__.core.config;
 
-// <replace-by> import ${java_package}.api.RpcApi;
-import __java_package__.api.RpcApi;
+// <replace-by> import ${java_package}.api.FooApi;
+import __java_package__.api.FooApi;
 // <replace-by> import ${java_package}.infra.httpserv.HttpService;
 import __java_package__.infra.httpserv.HttpService;
 import org.springframework.cloud.client.loadbalancer.LoadBalanced;
@@ -19,10 +19,10 @@ import org.springframework.web.client.RestClient;
         // <replace-by>         name = "http://目标应用的spring.application.name",
         name = "http://archetype-service",
         apis = {
-                RpcApi.class,
+                FooApi.class,
         }
 )
-public class RpcConfiguration {
+public class RpcClientConfiguration {
 
     /**
      * 普通 RestClient.Builder (供 Spring Boot Admin 客户端等非服务发现调用使用)

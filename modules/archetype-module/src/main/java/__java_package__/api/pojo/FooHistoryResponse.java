@@ -6,7 +6,7 @@ import java.util.Map;
 /**
  * RPC历史查询响应示例 (POJO)
  */
-public class RpcHistoryResponse {
+public class FooHistoryResponse {
 
     private String code;
     private Map<String, Object> history;

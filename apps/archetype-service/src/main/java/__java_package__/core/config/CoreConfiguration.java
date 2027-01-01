@@ -9,8 +9,8 @@ import org.springframework.context.annotation.Configuration;
  */
 @Configuration
 @ComponentScan({
-        // <replace-by>         "${java_package}.core.controller",
-        "__java_package__.core.controller",
+        // <replace-by>         "${java_package}.core.service",
+        "__java_package__.core.service",
 })
 public class CoreConfiguration {
 

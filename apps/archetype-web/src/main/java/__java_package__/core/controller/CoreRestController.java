@@ -1,12 +1,12 @@
 // <replace-by> package ${java_package}.core.controller;
 package __java_package__.core.controller;
 
-// <replace-by> import ${java_package}.api.RpcApi;
-import __java_package__.api.RpcApi;
-// <replace-by> import ${java_package}.api.pojo.RpcHistoryRequest;
-import __java_package__.api.pojo.RpcHistoryRequest;
-// <replace-by> import ${java_package}.api.pojo.RpcHistoryResponse;
-import __java_package__.api.pojo.RpcHistoryResponse;
+// <replace-by> import ${java_package}.api.FooApi;
+import __java_package__.api.FooApi;
+// <replace-by> import ${java_package}.api.pojo.FooHistoryRequest;
+import __java_package__.api.pojo.FooHistoryRequest;
+// <replace-by> import ${java_package}.api.pojo.FooHistoryResponse;
+import __java_package__.api.pojo.FooHistoryResponse;
 // <replace-by> import ${java_package}.infra.error.HttpStatusException;
 import __java_package__.infra.error.HttpStatusException;
 // <replace-by> import ${java_package}.infra.error.RejectException;
@@ -29,10 +29,10 @@ import java.util.Map;
 public class CoreRestController implements LambdaBuildable {
 
     private final Logger logger = LoggerFactory.getLogger(getClass());
-    private final RpcApi rpcApi;
+    private final FooApi fooApi;
 
-    public CoreRestController(RpcApi rpcApi) {
-        this.rpcApi = rpcApi;
+    public CoreRestController(FooApi fooApi) {
+        this.fooApi = fooApi;
     }
 
     /**
@@ -46,7 +46,7 @@ public class CoreRestController implements LambdaBuildable {
             m.put("description", "ok");
             m.put("traceId", Trace.getTraceId());
             m.put("param", param);
-            m.put("rpcResult", rpcApi.hello(param));
+            m.put("rpcResult", fooApi.hello(param));
         });
     }
 
@@ -55,9 +55,9 @@ public class CoreRestController implements LambdaBuildable {
      * http://localhost:8080/history?id=001
      */
     @RequestMapping("/history")
-    public @ResponseBody RpcHistoryResponse history(@RequestParam(required = false) String id) {
-        return rpcApi.history(buildObject(() -> {
-            RpcHistoryRequest request = new RpcHistoryRequest();
+    public @ResponseBody FooHistoryResponse history(@RequestParam(required = false) String id) {
+        return fooApi.history(buildObject(() -> {
+            FooHistoryRequest request = new FooHistoryRequest();
             request.setId(id);
             return request;
         }));
