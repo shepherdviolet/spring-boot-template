@@ -42,7 +42,7 @@ eureka:
     fetch-registry: true
     ## 多久刷新一次本地服务列表, 默认 30 秒
     registry-fetch-interval-seconds: 2
-    ## Eureka Server 地址
+    ## Eureka Server 地址. 注意! 连独立部署的Eureka时, 一定要删掉 @EnableEurekaServer 注解 和 spring-cloud-starter-netflix-eureka-server 依赖
     service-url:
       defaultZone: http://127.0.0.1:8081/eureka/
   server:

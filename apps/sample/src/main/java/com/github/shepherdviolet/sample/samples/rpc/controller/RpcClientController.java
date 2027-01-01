@@ -26,6 +26,8 @@ public class RpcClientController implements LambdaBuildable {
 
     /**
      * http://localhost:8000/samples/rpc/client/hello?arg1=123
+     *
+     * 注意! 连独立部署的Eureka时, 一定要删掉 @EnableEurekaServer 注解 和 spring-cloud-starter-netflix-eureka-server 依赖
      */
     @RequestMapping("/hello")
     public Map<String, Object> hello(@RequestParam(required = false) String arg1) {
@@ -34,6 +36,8 @@ public class RpcClientController implements LambdaBuildable {
 
     /**
      * http://localhost:8000/samples/rpc/client/history?id=001
+     *
+     * 注意! 连独立部署的Eureka时, 一定要删掉 @EnableEurekaServer 注解 和 spring-cloud-starter-netflix-eureka-server 依赖
      */
     @RequestMapping("/history")
     public @ResponseBody FooHistoryResponse history(@RequestParam(required = false) String id) {

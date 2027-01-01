@@ -13,7 +13,7 @@ dependencies {
     // RPC: 服务注册与发现客户端(Eureka) + 客户端负载均衡
     implementation "org.springframework.cloud:spring-cloud-starter-netflix-eureka-client"
     implementation "org.springframework.cloud:spring-cloud-starter-loadbalancer"
-    // Eureka Server (演示用): 嵌入式启动Eureka Server, 实际项目请改为独立部署Eureka Server/Consul/Zookeeper
+    // Eureka Server (嵌入式启动|演示用): 注意! 连独立部署的Eureka时, 一定要删掉 @EnableEurekaServer 注解 和 spring-cloud-starter-netflix-eureka-server 依赖
     implementation "org.springframework.cloud:spring-cloud-starter-netflix-eureka-server"
 
     implementation "com.github.shepherdviolet.glacimon:glacispring-common"

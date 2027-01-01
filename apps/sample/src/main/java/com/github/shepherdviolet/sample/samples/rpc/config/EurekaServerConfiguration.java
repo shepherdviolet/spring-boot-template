@@ -6,6 +6,10 @@ import org.springframework.context.annotation.Configuration;
 /**
  * Eureka Server 嵌入式启动示例 (sample自闭环演示用)
  * 实际项目请独立部署, 或替换为Consul/Zookeeper等其他注册中心.
+ *
+ * 注意! 连独立部署的Eureka时, 一定要删掉 @EnableEurekaServer 注解 和 spring-cloud-starter-netflix-eureka-server 依赖
+ * 注意! 连独立部署的Eureka时, 一定要删掉 @EnableEurekaServer 注解 和 spring-cloud-starter-netflix-eureka-server 依赖
+ * 注意! 连独立部署的Eureka时, 一定要删掉 @EnableEurekaServer 注解 和 spring-cloud-starter-netflix-eureka-server 依赖
  */
 @Configuration
 @EnableEurekaServer

@@ -38,6 +38,8 @@ public class CoreRestController implements LambdaBuildable {
     /**
      * GET请求示例, 通过服务发现(Eureka)调用Service应用的RPC接口
      * http://localhost:8080/client/get?param=hello
+     *
+     * 注意! 连独立部署的Eureka时, 一定要删掉 @EnableEurekaServer 注解 和 spring-cloud-starter-netflix-eureka-server 依赖
      */
     @RequestMapping("/client/get")
     public Map<String, Object> get(@RequestParam(required = false) String param) {
@@ -53,6 +55,8 @@ public class CoreRestController implements LambdaBuildable {
     /**
      * POST请求示例: 通过服务发现(Eureka)调用Service应用的RPC接口, 请求/响应均为POJO(JSON)
      * http://localhost:8080/client/history?id=001
+     *
+     * 注意! 连独立部署的Eureka时, 一定要删掉 @EnableEurekaServer 注解 和 spring-cloud-starter-netflix-eureka-server 依赖
      */
     @RequestMapping("/client/history")
     public @ResponseBody FooHistoryResponse history(@RequestParam(required = false) String id) {
