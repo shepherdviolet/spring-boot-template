@@ -2,8 +2,8 @@
 // 依赖, java工程只能用implementation, java-library工程能用api和implementation
 dependencies {
 
-    api "org.springframework.boot:spring-boot-starter-webmvc:$version_spring_boot"
-    api "org.springframework.cloud:spring-cloud-commons:$version_spring_cloud"
+    api "org.springframework.boot:spring-boot-starter-webmvc"
+    api "org.springframework.cloud:spring-cloud-commons"
     api "ch.qos.logback:logback-classic:$version_logback"
     api "com.github.shepherdviolet.glacimon:glacispring-common"
     api "com.github.shepherdviolet.glacimon:glacijava-trace"

@@ -7,16 +7,16 @@ dependencies {
     implementation project(':archetype-module')
 
     implementation "ch.qos.logback:logback-classic:$version_logback"
-    implementation "org.springframework.boot:spring-boot-starter-webmvc:$version_spring_boot"
-    implementation "org.springframework.boot:spring-boot-starter-thymeleaf:$version_spring_boot"
-    implementation "org.springframework.boot:spring-boot-starter-aspectj:$version_spring_boot"
-    implementation "org.springframework.boot:spring-boot-starter-actuator:$version_spring_boot"
-    implementation "org.springframework.boot:spring-boot-starter-validation:$version_spring_boot" //Spring 2.3.3+ required
+    implementation "org.springframework.boot:spring-boot-starter-webmvc"
+    implementation "org.springframework.boot:spring-boot-starter-thymeleaf"
+    implementation "org.springframework.boot:spring-boot-starter-aspectj"
+    implementation "org.springframework.boot:spring-boot-starter-actuator"
+    implementation "org.springframework.boot:spring-boot-starter-validation" //Spring 2.3.3+ required
 
     // RPC: 服务注册与发现客户端(Eureka) + 客户端负载均衡
     // 切换注册中心: Consul -> spring-cloud-starter-consul-discovery, Zookeeper -> spring-cloud-starter-zookeeper-discovery
-    implementation "org.springframework.cloud:spring-cloud-starter-netflix-eureka-client:$version_spring_cloud"
-    implementation "org.springframework.cloud:spring-cloud-starter-loadbalancer:$version_spring_cloud"
+    implementation "org.springframework.cloud:spring-cloud-starter-netflix-eureka-client"
+    implementation "org.springframework.cloud:spring-cloud-starter-loadbalancer"
 
     implementation "com.github.shepherdviolet.glacimon:glacispring-common"
     implementation "com.github.shepherdviolet.glacimon:glacijava-trace"

@@ -58,12 +58,14 @@ configure(subprojects.findAll { it.PROJECT_GROUP == 'apps' }) {
     dependencies {
 //        // Import BOMs
         implementation platform("com.github.shepherdviolet.glacimon:glacimon-bom:$version_glacimon")
+        implementation platform("org.springframework.cloud:spring-cloud-dependencies:$version_spring_cloud")
+        implementation platform("org.springframework.boot:spring-boot-dependencies:$version_spring_boot")
 //        implementation platform(project(':my-bom')) // Project BOM
 //        implementation enforcedPlatform("com.github.shepherdviolet.glacimon:glacimon-bom:$version_glacimon") // 强制覆盖手动依赖的版本
 
         // Test dependencies
-        testImplementation "org.springframework.boot:spring-boot-starter-test:$version_spring_boot" // NOTICE: All subprojects configured with 'useJUnitPlatform()' must depend on Junit5! (Avoid error "Cannot create Launcher without at least one TestEngine")
-        testImplementation "org.springframework.boot:spring-boot-starter-webmvc-test:$version_spring_boot" // Springboot4开始, WebMvc 测试注解(@WebMvcTest/@AutoConfigureMockMvc/TestRestTemplate)拆分为独立 starter
+        testImplementation "org.springframework.boot:spring-boot-starter-test" // NOTICE: All subprojects configured with 'useJUnitPlatform()' must depend on Junit5! (Avoid error "Cannot create Launcher without at least one TestEngine")
+        testImplementation "org.springframework.boot:spring-boot-starter-webmvc-test" // Springboot4开始, WebMvc 测试注解(@WebMvcTest/@AutoConfigureMockMvc/TestRestTemplate)拆分为独立 starter
         //Gradle9:Junit5必须显式依赖junit-platform-launcher:https://docs.gradle.org/8.8/userguide/upgrading_version_8.html#test_framework_implementation_dependencies
         testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
     }
@@ -113,12 +115,14 @@ configure(subprojects.findAll { it.PROJECT_GROUP in ['modules'] }) {
     dependencies {
 //        // Import BOMs
         api platform("com.github.shepherdviolet.glacimon:glacimon-bom:$version_glacimon")
+        api platform("org.springframework.cloud:spring-cloud-dependencies:$version_spring_cloud")
+        api platform("org.springframework.boot:spring-boot-dependencies:$version_spring_boot")
 //        api platform(project(':my-bom')) // Project BOM
 //        api enforcedPlatform("com.github.shepherdviolet.glacimon:glacimon-bom:$version_glacimon") // 强制覆盖手动依赖的版本
 
         // Test dependencies
-        testImplementation "org.springframework.boot:spring-boot-starter-test:$version_spring_boot" // NOTICE: All subprojects configured with 'useJUnitPlatform()' must depend on Junit5! (Avoid error "Cannot create Launcher without at least one TestEngine")
-        testImplementation "org.springframework.boot:spring-boot-starter-webmvc-test:$version_spring_boot" // Springboot4开始, WebMvc 测试注解(@WebMvcTest/@AutoConfigureMockMvc/TestRestTemplate)拆分为独立 starter
+        testImplementation "org.springframework.boot:spring-boot-starter-test" // NOTICE: All subprojects configured with 'useJUnitPlatform()' must depend on Junit5! (Avoid error "Cannot create Launcher without at least one TestEngine")
+        testImplementation "org.springframework.boot:spring-boot-starter-webmvc-test" // Springboot4开始, WebMvc 测试注解(@WebMvcTest/@AutoConfigureMockMvc/TestRestTemplate)拆分为独立 starter
         //Gradle9:Junit5必须显式依赖junit-platform-launcher:https://docs.gradle.org/8.8/userguide/upgrading_version_8.html#test_framework_implementation_dependencies
         testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
     }

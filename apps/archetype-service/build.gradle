@@ -6,17 +6,17 @@ dependencies {
     implementation project(':archetype-module')
 
     implementation "ch.qos.logback:logback-classic:$version_logback"
-    implementation "org.springframework.boot:spring-boot-starter-webmvc:$version_spring_boot"
-    implementation "org.springframework.boot:spring-boot-starter-aspectj:$version_spring_boot"
-    implementation "org.springframework.boot:spring-boot-starter-actuator:$version_spring_boot"
-    implementation "org.springframework.boot:spring-boot-starter-validation:$version_spring_boot" //Spring 2.3.3+ required
+    implementation "org.springframework.boot:spring-boot-starter-webmvc"
+    implementation "org.springframework.boot:spring-boot-starter-aspectj"
+    implementation "org.springframework.boot:spring-boot-starter-actuator"
+    implementation "org.springframework.boot:spring-boot-starter-validation" //Spring 2.3.3+ required
 
     // RPC: 服务注册与发现客户端 (Eureka)
-    implementation "org.springframework.cloud:spring-cloud-starter-netflix-eureka-client:$version_spring_cloud"
+    implementation "org.springframework.cloud:spring-cloud-starter-netflix-eureka-client"
     // 示例: 嵌入式启动Eureka Server. 实际项目请注释/移除此依赖和 EurekaServerConfiguration,
     // 改为独立部署Eureka Server, 或替换为其他注册中心:
     // Consul -> spring-cloud-starter-consul-discovery, Zookeeper -> spring-cloud-starter-zookeeper-discovery
-    implementation "org.springframework.cloud:spring-cloud-starter-netflix-eureka-server:$version_spring_cloud"
+    implementation "org.springframework.cloud:spring-cloud-starter-netflix-eureka-server"
 
     implementation "com.github.shepherdviolet.glacimon:glacispring-common"
     implementation "com.github.shepherdviolet.glacimon:glacijava-trace"
