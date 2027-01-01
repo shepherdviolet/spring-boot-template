@@ -54,10 +54,10 @@ dependencies {
     //Spring Could RPC///////////////////////////////////////////////////////////////////////////////
 
     // RPC: 服务注册与发现客户端(Eureka) + 客户端负载均衡
-    implementation "org.springframework.cloud:spring-cloud-starter-netflix-eureka-client"
-    implementation "org.springframework.cloud:spring-cloud-starter-loadbalancer"
+    implementation "org.springframework.cloud:spring-cloud-starter-netflix-eureka-client:$version_spring_cloud"
+    implementation "org.springframework.cloud:spring-cloud-starter-loadbalancer:$version_spring_cloud"
     // Eureka Server (演示用): 嵌入式启动Eureka Server(本工程自闭环演示), 实际项目请改为独立部署Eureka Server/Consul/Zookeeper
-    implementation "org.springframework.cloud:spring-cloud-starter-netflix-eureka-server"
+    implementation "org.springframework.cloud:spring-cloud-starter-netflix-eureka-server:$version_spring_cloud"
 
     //Spring Boot Admin///////////////////////////////////////////////////////////////////////////////
 

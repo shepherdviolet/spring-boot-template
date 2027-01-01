@@ -1,4 +1,4 @@
-package com.github.shepherdviolet.sample.infra.http;
+package com.github.shepherdviolet.sample.infra.httpserv;
 
 import org.springframework.beans.factory.FactoryBean;
 import org.springframework.beans.factory.annotation.Autowired;

@@ -58,7 +58,6 @@ configure(subprojects.findAll { it.PROJECT_GROUP == 'apps' }) {
     dependencies {
 //        // Import BOMs
         implementation platform("com.github.shepherdviolet.glacimon:glacimon-bom:$version_glacimon")
-        implementation platform("org.springframework.cloud:spring-cloud-dependencies:$version_spring_cloud")
 //        implementation platform(project(':my-bom')) // Project BOM
 //        implementation enforcedPlatform("com.github.shepherdviolet.glacimon:glacimon-bom:$version_glacimon") // 强制覆盖手动依赖的版本
 
@@ -114,7 +113,6 @@ configure(subprojects.findAll { it.PROJECT_GROUP in ['modules'] }) {
     dependencies {
 //        // Import BOMs
         api platform("com.github.shepherdviolet.glacimon:glacimon-bom:$version_glacimon")
-        api platform("org.springframework.boot:spring-boot-dependencies:$version_spring_boot")
 //        api platform(project(':my-bom')) // Project BOM
 //        api enforcedPlatform("com.github.shepherdviolet.glacimon:glacimon-bom:$version_glacimon") // 强制覆盖手动依赖的版本
 

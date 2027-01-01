@@ -1,5 +1,5 @@
-// <replace-by> package ${java_package}.infra.http;
-package __java_package__.infra.http;
+// <replace-by> package ${java_package}.infra.httpserv;
+package __java_package__.infra.httpserv;
 
 /**
  * 基于 @HttpService 的 HTTP RPC 客户端自动注册能力

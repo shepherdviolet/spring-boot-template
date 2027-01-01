@@ -1,5 +1,4 @@
-// <replace-by> package ${java_package}.infra.http;
-package __java_package__.infra.http;
+package com.github.shepherdviolet.sample.infra.httpserv;
 
 import org.springframework.context.annotation.Import;
 

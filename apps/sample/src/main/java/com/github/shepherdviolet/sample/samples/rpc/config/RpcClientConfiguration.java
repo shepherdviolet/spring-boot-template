@@ -1,6 +1,6 @@
 package com.github.shepherdviolet.sample.samples.rpc.config;
 
-import com.github.shepherdviolet.sample.infra.http.HttpService;
+import com.github.shepherdviolet.sample.infra.httpserv.HttpService;
 import com.github.shepherdviolet.sample.samples.rpc.api.FooApi;
 import org.springframework.cloud.client.loadbalancer.LoadBalanced;
 import org.springframework.context.annotation.Bean;

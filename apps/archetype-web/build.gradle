@@ -15,8 +15,8 @@ dependencies {
 
     // RPC: 服务注册与发现客户端(Eureka) + 客户端负载均衡
     // 切换注册中心: Consul -> spring-cloud-starter-consul-discovery, Zookeeper -> spring-cloud-starter-zookeeper-discovery
-    implementation "org.springframework.cloud:spring-cloud-starter-netflix-eureka-client"
-    implementation "org.springframework.cloud:spring-cloud-starter-loadbalancer"
+    implementation "org.springframework.cloud:spring-cloud-starter-netflix-eureka-client:$version_spring_cloud"
+    implementation "org.springframework.cloud:spring-cloud-starter-loadbalancer:$version_spring_cloud"
 
     implementation "com.github.shepherdviolet.glacimon:glacispring-common"
     implementation "com.github.shepherdviolet.glacimon:glacijava-trace"

@@ -3,8 +3,8 @@ package __java_package__.core.config;
 
 // <replace-by> import ${java_package}.api.RpcApi;
 import __java_package__.api.RpcApi;
-// <replace-by> import ${java_package}.infra.http.HttpService;
-import __java_package__.infra.http.HttpService;
+// <replace-by> import ${java_package}.infra.httpserv.HttpService;
+import __java_package__.infra.httpserv.HttpService;
 import org.springframework.cloud.client.loadbalancer.LoadBalanced;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
