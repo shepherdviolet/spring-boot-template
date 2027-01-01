@@ -37,9 +37,9 @@ public class CoreRestController implements LambdaBuildable {
 
     /**
      * GET请求示例, 通过服务发现(Eureka)调用Service应用的RPC接口
-     * http://localhost:8080/get?param=hello
+     * http://localhost:8080/client/get?param=hello
      */
-    @RequestMapping("/get")
+    @RequestMapping("/client/get")
     public Map<String, Object> get(@RequestParam(required = false) String param) {
         return buildHashMap(m -> {
             m.put("code", "ok");
@@ -52,9 +52,9 @@ public class CoreRestController implements LambdaBuildable {
 
     /**
      * POST请求示例: 通过服务发现(Eureka)调用Service应用的RPC接口, 请求/响应均为POJO(JSON)
-     * http://localhost:8080/history?id=001
+     * http://localhost:8080/client/history?id=001
      */
-    @RequestMapping("/history")
+    @RequestMapping("/client/history")
     public @ResponseBody FooHistoryResponse history(@RequestParam(required = false) String id) {
         return fooApi.history(buildObject(() -> {
             FooHistoryRequest request = new FooHistoryRequest();
