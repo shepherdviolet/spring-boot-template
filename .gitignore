@@ -26,9 +26,6 @@
 .DS_Store
 Thumbs.db
 
-# project
-/logs/
-
 # ai temp
 AGENTS.md
 WORKBUDDY.md

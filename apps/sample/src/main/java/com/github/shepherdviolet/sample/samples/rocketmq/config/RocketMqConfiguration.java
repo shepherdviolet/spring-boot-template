@@ -3,6 +3,7 @@ package com.github.shepherdviolet.sample.samples.rocketmq.config;
 import org.apache.rocketmq.client.exception.MQClientException;
 import org.apache.rocketmq.client.producer.DefaultMQProducer;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.ComponentScan;
 import org.springframework.context.annotation.Configuration;
@@ -13,6 +14,7 @@ import org.springframework.context.annotation.Configuration;
  * @author S.Violet
  */
 @Configuration
+@ConditionalOnProperty(name = "template.demo.middleware.enabled", havingValue = "true", matchIfMissing = true)
 @ComponentScan({
         "com.github.shepherdviolet.sample.samples.rocketmq.controller",
         "com.github.shepherdviolet.sample.samples.rocketmq.producer",
