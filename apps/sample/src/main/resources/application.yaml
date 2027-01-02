@@ -287,6 +287,7 @@ eureka:
   instance:
     ## 本实例对外宣告的地址 (供其他节点访问), 对外宣告的服务名为 ${spring.application.name}
     hostname: 127.0.0.1
+    #hostname: 192.168.177.20
     ## 客户端多久向服务端续约一次, 默认 30 秒
     lease-renewal-interval-in-seconds: 6
     ## 服务端多久收不到续约就认为实例过期, 默认 90 秒
@@ -301,7 +302,7 @@ eureka:
     ## Eureka Server 地址. 注意! 连独立部署的Eureka时, 一定要删掉 @EnableEurekaServer 注解 和 spring-cloud-starter-netflix-eureka-server 依赖 (想保留依赖的, 设置eureka.client.jersey.enabled=false)
     service-url:
       defaultZone: http://127.0.0.1:8000/eureka/
-#      defaultZone: http://${mw.host:localhost}:8761/eureka/,http://${mw.host:localhost}:8762/eureka/
+      #defaultZone: http://${mw.host:localhost}:8761/eureka/,http://${mw.host:localhost}:8762/eureka/
     ## 禁用Jersey传输客户端, 使用RestClient传输(连接外部Eureka且保留eureka-server依赖时需要)
 #    jersey:
 #      enabled: false
@@ -349,9 +350,10 @@ eureka:
 #      timeout: 3
 #    executor:
 #      enabled: true
-#      appname: sample-executor
 #      ip: 127.0.0.1
+#      #ip: 192.168.177.20
 #      port: 9999
+#      appname: sample-executor
 #      logpath: ./logs/xxl-job
 #      logretentiondays: 7
 
