@@ -176,6 +176,13 @@ java -Dspring.profiles.active=linux -Denv=dev -Dlog.path=/your-path/logs -Dserve
 <br>
 <br>
 
+# 本工程模板集成测试
+
+* 中间件集成测试, 参考: extra/document/middleware-integration-test.md
+
+<br>
+<br>
+
 # IntelliJ IDEA配置建议
 
 ### 运行应用前编译全工程
