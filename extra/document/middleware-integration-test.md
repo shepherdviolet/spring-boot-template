@@ -15,7 +15,7 @@ prefix1.bbb=world
 apollo.demo.value=hello-spring
 ```
 
-## 执行测试
+## 执行集成测试
 
-- 常规自动化测试：`./gradlew --no-daemon :sample:test`
-- 中间件集成测试（先开启中间件样例）：`./gradlew --no-daemon :sample:test --tests "*MiddlewareIntegrationTest" -PrunMiddlewareTests=true -PmwHost=192.168.177.10`
+- 默认不测试中间件：`./gradlew --no-daemon :sample:test`
+- 开启中间件样例后, 添加`-PrunMiddlewareTests=true`启用中间件测试：`./gradlew --no-daemon :sample:test --tests "*MiddlewareIntegrationTest" -PrunMiddlewareTests=true -PmwHost=192.168.177.10`
