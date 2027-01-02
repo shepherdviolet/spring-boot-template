@@ -95,6 +95,23 @@ dependencies {
     //Lettuce
     implementation "io.lettuce:lettuce-core:$version_lettuce"
 
+    //ZooKeeper/////////////////////////////////////////////////////////////////////////////////////////
+
+    //Curator (ZooKeeper客户端, 含Watch/ServiceDiscovery等常用组件)
+    implementation ("org.apache.curator:curator-framework:$version_curator") {
+        exclude group: "org.apache.zookeeper"
+    }
+    implementation ("org.apache.curator:curator-recipes:$version_curator") {
+        exclude group: "org.apache.zookeeper"
+    }
+    implementation ("org.apache.curator:curator-x-discovery:$version_curator") {
+        exclude group: "org.apache.zookeeper"
+    }
+    //ZooKeeper客户端(与中间件模拟平台版本一致)
+    implementation ("org.apache.zookeeper:zookeeper:$version_zookeeper") {
+        exclude group: "ch.qos.logback"
+    }
+
     //MQ//////////////////////////////////////////////////////////////////////////////////////////////
 
     //RocketMQ
@@ -106,6 +123,11 @@ dependencies {
 
     //Kafka (Spring Boot 4 模块化后自动配置拆到 spring-boot-kafka, 需使用官方 starter)
     implementation "org.springframework.boot:spring-boot-starter-kafka"
+
+    //Scheduler////////////////////////////////////////////////////////////////////////////////////////
+
+    //XXL-JOB执行器
+    implementation "com.xuxueli:xxl-job-core:$version_xxl_job"
 
     //Apollo///////////////////////////////////////////////////////////////////////////////////////////
 

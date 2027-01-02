@@ -7,6 +7,7 @@ app:
 
 ## Apollo
 #apollo:
+#  #meta: http://${mw.host:localhost}:8080
 #  bootstrap:
 #    ## Will inject 'application' namespace in spring bootstrap phase
 #    enabled: true
@@ -14,7 +15,7 @@ app:
 #    eagerLoad:
 #      enabled: true
 #    ## Namespaces
-#    namespaces: application,mynamespace
+#    namespaces: application
 
 ## Spring
 spring:
@@ -266,7 +267,7 @@ glacispring:
   ## Helpers
 #  helper:
 #    rocketmq:
-#      namesrv: localhost:9876
+#      namesrv: ${mw.host:localhost}:9876
 #      #namesrv: host1:9876;host2:9876
 #      print-message-when-exception: true
 #      print-message-when-reconsume: true
@@ -276,7 +277,12 @@ glacispring:
 
 ############################################################################################################
 
-## Eureka: Service Registration and Discovery
+## Eureka
+## 默认使用嵌入式Eureka Server(自闭环, 无需外部中间件).
+## 连接外部Eureka(如中间件模拟平台, 默认端口8761/8762)时:
+##   1. 注释EurekaServerConfiguration的@EnableEurekaServer
+##   2. 将eureka.client.service-url.defaultZone改为下面注释的外部Eureka地址
+##   3. 若仍保留spring-cloud-starter-netflix-eureka-server依赖, 取消下面eureka.client.jersey.enabled=false的注释(使用RestClient传输)
 eureka:
   instance:
     ## 本实例对外宣告的地址 (供其他节点访问), 对外宣告的服务名为 ${spring.application.name}
@@ -292,10 +298,13 @@ eureka:
     fetch-registry: true
     ## 多久刷新一次本地服务列表, 默认 30 秒
     registry-fetch-interval-seconds: 2
-    ## Eureka Server 地址. 注意! 连独立部署的Eureka时, 一定要删掉 @EnableEurekaServer 注解 和 spring-cloud-starter-netflix-eureka-server 依赖
+    ## Eureka Server 地址. 注意! 连独立部署的Eureka时, 一定要删掉 @EnableEurekaServer 注解 和 spring-cloud-starter-netflix-eureka-server 依赖 (想保留依赖的, 设置eureka.client.jersey.enabled=false)
     service-url:
       defaultZone: http://127.0.0.1:8000/eureka/
-#      defaultZone: http://localhost:8761/eureka/,http://localhost:8762/eureka/
+#      defaultZone: http://${mw.host:localhost}:8761/eureka/,http://${mw.host:localhost}:8762/eureka/
+    ## 禁用Jersey传输客户端, 使用RestClient传输(连接外部Eureka且保留eureka-server依赖时需要)
+#    jersey:
+#      enabled: false
   server:
     ## sample 示例项目关闭自我保护, 便于实例下线后快速剔除 (生产不用配这个)
     enable-self-preservation: false
@@ -305,7 +314,7 @@ eureka:
 ## RocketMQ config, rocketmq-spring-boot-starter, optional
 ## https://github.com/apache/rocketmq-spring
 #rocketmq:
-#  name-server: localhost:9876
+#  name-server: ${mw.host:localhost}:9876
 #  #name-server: host1:9876;host2:9876
 #  producer:
 #    group: starter-producer
@@ -321,11 +330,41 @@ eureka:
 ## Redis (Lettuce) config, optional
 #redis:
 #  enabled: true
+#  uri: redis-sentinel://${mw.host:localhost}:26379,${mw.host:localhost}:26380,${mw.host:localhost}:26381/?sentinelMasterId=mymaster
+#  #uri: redis://${mw.host:localhost}:6379
 #  #uri: redis://127.0.0.1:6379
 #  #uri: redis://host1:6379,redis://host2:6379,redis://host3:6379
 #  #uri: redis://password@host1:6379,redis://password@host2:6379,redis://password@host3:6379
-#  uri: redis-sentinel://localhost:26379,localhost:26380,localhost:26381/?sentinelMasterId=mymaster
 #  #uri: redis-sentinel://password@host1:26379,host2:26379,host3:26379/?sentinelMasterId=mymaster
+
+############################################################################################################
+
+## XXL-JOB executor config, optional
+## 注意: 执行器与调度中心不在同一台机器时, xxl.job.executor.ip必须配置为调度中心能访问到的本机IP
+#xxl:
+#  job:
+#    admin:
+#      addresses: http://${mw.host:localhost}:8081
+#      accessToken: default_token
+#      timeout: 3
+#    executor:
+#      enabled: true
+#      appname: sample-executor
+#      ip: 127.0.0.1
+#      port: 9999
+#      logpath: ./logs/xxl-job
+#      logretentiondays: 7
+
+############################################################################################################
+
+## ZooKeeper (Curator) config, optional
+#zookeeper:
+#  enabled: true
+#  connect-string: ${mw.host:localhost}:2181,${mw.host:localhost}:2182,${mw.host:localhost}:2183
+#  namespace: sample
+#  session-timeout-ms: 15000
+#  connection-timeout-ms: 10000
+#  service-base-path: /samples/zk/services
 
 ############################################################################################################
 

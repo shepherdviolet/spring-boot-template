@@ -4,11 +4,16 @@ import com.github.shepherdviolet.glacimon.java.collections.LambdaBuildable;
 import com.github.shepherdviolet.sample.samples.rpc.api.FooApi;
 import com.github.shepherdviolet.sample.samples.rpc.api.pojo.FooHistoryRequest;
 import com.github.shepherdviolet.sample.samples.rpc.api.pojo.FooHistoryResponse;
+import org.springframework.cloud.client.ServiceInstance;
+import org.springframework.cloud.client.discovery.DiscoveryClient;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
 
 /**
@@ -19,9 +24,11 @@ import java.util.Map;
 public class RpcClientController implements LambdaBuildable {
 
     private final FooApi fooApi;
+    private final DiscoveryClient discoveryClient;
 
-    public RpcClientController(FooApi fooApi) {
+    public RpcClientController(FooApi fooApi, DiscoveryClient discoveryClient) {
         this.fooApi = fooApi;
+        this.discoveryClient = discoveryClient;
     }
 
     /**
@@ -46,6 +53,28 @@ public class RpcClientController implements LambdaBuildable {
             request.setId(id);
             return request;
         }));
+    }
+
+    /**
+     * 查看服务发现中已注册的服务与实例(用于验证Eureka注册中心)
+     * http://localhost:8000/samples/rpc/client/discovery
+     *
+     * 默认连接本工程嵌入式的Eureka(自闭环);
+     * 如需连接外部Eureka(如中间件模拟平台): 注释EurekaServerConfiguration的@EnableEurekaServer,
+     * 将application.yaml的eureka.client.service-url.defaultZone改为外部Eureka地址(如http://host:8761/eureka/,http://host:8762/eureka/),
+     * 保留eureka-server依赖时还需设置eureka.client.jersey.enabled=false
+     */
+    @RequestMapping("/discovery")
+    public Map<String, Object> discovery() {
+        Map<String, Object> result = new LinkedHashMap<>();
+        for (String service : discoveryClient.getServices()) {
+            List<String> instances = new ArrayList<>();
+            for (ServiceInstance instance : discoveryClient.getInstances(service)) {
+                instances.add(instance.getServiceId() + "@" + instance.getHost() + ":" + instance.getPort());
+            }
+            result.put(service, instances);
+        }
+        return result;
     }
 
 }

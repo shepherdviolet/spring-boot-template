@@ -11,6 +11,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import com.github.shepherdviolet.sample.samples.rocketmq.producer.RocketMqTransactionalProducer;
 import com.github.shepherdviolet.sample.samples.rocketmq.utils.MessageListSplitter;
@@ -141,14 +142,15 @@ public class RocketMqController {
      * 参数过滤消息同步发送, 需要Broker配置enablePropertyFilter=true
      * GET
      * http://localhost:8000/rocketmq/filter-sync
+     * http://localhost:8000/rocketmq/filter-sync?a=5
      */
     @RequestMapping(value = "/filter-sync")
-    public String filterSync() throws InterruptedException, RemotingException, MQClientException, MQBrokerException {
+    public String filterSync(@RequestParam(defaultValue = "3") String a) throws InterruptedException, RemotingException, MQClientException, MQBrokerException {
         Message message = new Message();
         message.setTopic("filter");
         message.setTags("A");
         //过滤参数
-        message.putUserProperty("a", "3");
+        message.putUserProperty("a", a);
         message.setBody("hello filter".getBytes(StandardCharsets.UTF_8));
         SendResult result = defaultProducer.send(message);
         return String.valueOf(result);
@@ -232,9 +234,9 @@ public class RocketMqController {
      * http://localhost:8000/rocketmq/helper/filter
      */
     @RequestMapping(value = "/helper/filter")
-    public String helperFilter() throws InterruptedException, RemotingException, MQClientException, MQBrokerException {
+    public String helperFilter(@RequestParam(defaultValue = "2") String a) throws InterruptedException, RemotingException, MQClientException, MQBrokerException {
         Message message = new Message("glacispringFilterTest", "1", "hello filter 1".getBytes(StandardCharsets.UTF_8));
-        message.putUserProperty("a", "2");
+        message.putUserProperty("a", a);
         defaultProducer.send(message);
         return "ok";
     }

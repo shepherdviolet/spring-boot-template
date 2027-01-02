@@ -44,6 +44,7 @@ configure(subprojects.findAll { it.PROJECT_GROUP == 'apps' }) {
         systemProperty 'log.archive-path', testLogDir + '/archive'
         systemProperty 'log.level.console', 'OFF'
         systemProperty 'server.tomcat.basedir', layout.buildDirectory.dir("tomcat").get().asFile.absolutePath.replace('\\', '/')
+        // 中间件集成测试
         if (project.hasProperty('runMiddlewareTests')) {
             // 开启中间件集成测试时每个测试类独立JVM, 避免多个Spring测试上下文同进程重复注册RocketMQ消费组
             forkEvery = 1
@@ -51,6 +52,8 @@ configure(subprojects.findAll { it.PROJECT_GROUP == 'apps' }) {
             systemProperty 'env', 'dev'
             systemProperty 'app.id', 'sample'
             systemProperty 'apollo.cache-dir', testLogDir + '/apollo-cache'
+            // 中间件模拟平台主机地址(默认localhost; 远程平台用 -PmwHost=192.168.x.x 覆盖)
+            systemProperty 'mw.host', project.findProperty('mwHost') ?: 'localhost'
         }
     }
 
