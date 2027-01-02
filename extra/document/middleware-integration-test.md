@@ -10,8 +10,8 @@
 4. Apollo 示例需先在Apollo配置中心发布 `appId=sample`、`cluster=default`、`namespace=application` 的配置，测试所用内容：
 
 ```text
-prefix1.aaa=hello-apollo
-prefix1.bbb=world
+prefix1.key1=hello-apollo
+prefix1.key2=world
 apollo.demo.value=hello-spring
 ```
 
