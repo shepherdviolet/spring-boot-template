@@ -207,7 +207,8 @@ apollo.demo.value=hello-spring
 
 > 如果你嫌手工测试太麻烦, 可以在启动所有需要的中间件后 (也可以用mw-in-one中间件模拟平台), 按第二步方法执行集成测试
 
-- 执行: ./gradlew --no-daemon :sample:test --tests "*MiddlewareIntegrationTest" -PrunMiddlewareTests=true -PmwHost=192.168.177.10
+- (连本地中间件) 执行: ./gradlew --no-daemon :sample:test --tests "*MiddlewareIntegrationTest" -PrunMiddlewareTests=true -PmwHost=127.0.0.1
+- (连远端中间件) 执行: ./gradlew --no-daemon :sample:test --tests "*MiddlewareIntegrationTest" -PrunMiddlewareTests=true -PmwHost=192.168.177.10
 
 > -PrunMiddlewareTests=true: (关键) 开启中间件集成测试 (不加这个gradlew test不会启用中间件集成测试).
 > -PmwHost=192.168.177.10: 用这个参数指定mw-in-one中间件模拟平台的地址, 如果你是另外启动真实的中间件, 去application.yaml里手动配置正确的地址
