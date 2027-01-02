@@ -22,6 +22,11 @@ public class XxlJobDemoHandler {
      * 手动触发JobHandler: demoJobHandler
      * 参数通过XxlJobHelper.getJobParam()获取, 执行结果通过XxlJobHelper.handleSuccess/handleFail设置
      *
+     * 参数约定:
+     * - fail: 执行失败, 回调handleCode=500
+     * - sleep:毫秒 (例如 sleep:2000): 延时后执行成功, 用于验证调度中心等待超时(TIMEOUT)与迟到回调
+     * - 其他: 直接执行成功, 回调handleCode=200
+     *
      * 模拟平台手动触发请求示例(POST索引端口/api/xxl-job/trigger):
      * {"appName":"sample-executor","jobHandler":"demoJobHandler","executorParams":"hello","waitMs":3000}
      */
@@ -37,9 +42,26 @@ public class XxlJobDemoHandler {
             lastCall = "demoJobHandler|FAIL|" + param;
             return;
         }
+        if (param != null && param.startsWith("sleep:")) {
+            //模拟耗时任务(上限10秒, 便于示例安全使用)
+            long sleepMs = Math.min(parseSleepMs(param), 10000L);
+            try {
+                Thread.sleep(sleepMs);
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+            }
+        }
         //执行成功, 回调给调度中心handleCode=200
         XxlJobHelper.handleSuccess("demoJobHandler success by param: " + param);
         lastCall = "demoJobHandler|SUCCESS|" + param;
+    }
+
+    private long parseSleepMs(String param) {
+        try {
+            return Long.parseLong(param.substring("sleep:".length()).trim());
+        } catch (Exception e) {
+            return 0L;
+        }
     }
 
     /**
