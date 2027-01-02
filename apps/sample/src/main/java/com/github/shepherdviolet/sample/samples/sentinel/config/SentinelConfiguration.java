@@ -12,7 +12,7 @@ import org.springframework.scheduling.annotation.EnableScheduling;
  * @author S.Violet
  */
 @Configuration
-@ConditionalOnProperty(name = "template.demo.middleware.enabled", havingValue = "true", matchIfMissing = true)
+@ConditionalOnProperty(name = "middleware.sample.enabled", havingValue = "true", matchIfMissing = true)
 @EnableScheduling
 @ComponentScan({
         "com.github.shepherdviolet.sample.samples.sentinel.controller"

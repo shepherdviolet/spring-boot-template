@@ -22,7 +22,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 /**
- * 中间件集成测试: 需要先开启对应中间件样例并启动外部中间件(或中间件模拟平台),
+ * 中间件集成测试: 需要先开启对应中间件示例并启动外部中间件(或中间件模拟平台),
  * 且必须显式添加 -PrunMiddlewareTests=true 才会执行(否则按@Tag("middleware")排除).
  * 测试属性中重新开启中间件示例开关(常规测试在src/test/resources/application.properties中默认关闭).
  */
@@ -32,8 +32,8 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
         properties = {
                 "spring.boot.admin.client.enabled=false",
                 "spring.datasource.url=jdbc:h2:mem:bootapp_mw_it_jdbc;DB_CLOSE_DELAY=-1",
-                // 重新开启中间件示例(Apollo/RocketMQ/Redis/XXL-JOB/ZooKeeper)与Apollo引导
-                "template.demo.middleware.enabled=true",
+                // 当-PrunMiddlewareTests=true时, 开启中间件示例与Apollo引导
+                "middleware.sample.enabled=true",
                 "apollo.bootstrap.enabled=true"
         }
 )

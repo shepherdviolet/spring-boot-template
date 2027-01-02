@@ -11,7 +11,7 @@ import org.springframework.kafka.config.TopicBuilder;
  * Kafka示例
  */
 @Configuration
-@ConditionalOnProperty(name = "template.demo.middleware.enabled", havingValue = "true", matchIfMissing = true)
+@ConditionalOnProperty(name = "middleware.sample.enabled", havingValue = "true", matchIfMissing = true)
 @ComponentScan({
         "com.github.shepherdviolet.sample.samples.kafka.controller",
 })

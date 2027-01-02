@@ -15,7 +15,7 @@ import org.springframework.context.annotation.Import;
  */
 @Configuration
 @ConditionalOnProperty(name = "redis.enabled", havingValue = "true")
-@ConditionalOnProperty(name = "template.demo.middleware.enabled", havingValue = "true", matchIfMissing = true)
+@ConditionalOnProperty(name = "middleware.sample.enabled", havingValue = "true", matchIfMissing = true)
 @Import({
         LettuceConfiguration.class,
 })

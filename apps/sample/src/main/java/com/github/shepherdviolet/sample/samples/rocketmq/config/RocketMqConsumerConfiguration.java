@@ -21,7 +21,7 @@ import org.springframework.context.annotation.Configuration;
         "com.github.shepherdviolet.sample.samples.rocketmq.consumer",
 })
 @ConditionalOnExpression("${template.demo.rocketmq.consumer:true}")
-@ConditionalOnProperty(name = "template.demo.middleware.enabled", havingValue = "true", matchIfMissing = true)
+@ConditionalOnProperty(name = "middleware.sample.enabled", havingValue = "true", matchIfMissing = true)
 @EnableRocketMqHelper
 public class RocketMqConsumerConfiguration {
 

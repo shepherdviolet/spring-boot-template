@@ -151,7 +151,7 @@ apply from: 'gradle/utils/project-creator.gradle'
 <br>
 <br>
 
-# 部署说明
+# 开发完成后如何部署?
 
 ## 编译
 
@@ -176,9 +176,48 @@ java -Dspring.profiles.active=linux -Denv=dev -Dlog.path=/your-path/logs -Dserve
 <br>
 <br>
 
-# 本工程模板集成测试
+# `工程模板`本身如何测试?
 
-* 中间件集成测试, 参考: extra/document/middleware-integration-test.md
+## 常规测试
+
+> 部分中间件示例依赖外部中间件, 因此本项目`gradlew test`默认关闭了中间件测试
+
+* 执行: gradlew test
+
+## 中间件测试
+
+## 1.开启中间件示例
+
+> 你可以去掉相关注释, 开启部分中间件示例, 启动sample模块, 手动测试中间件调用 (只做第一步, gradlew test依然不测试中间件)
+
+1. 取消 `apps/sample/build.gradle` 中相关依赖的注释。
+2. 取消 `apps/sample/src/main/java/.../BootApplication.java` 中对应 `scanBasePackages` 注释。
+3. 取消 `apps/sample/src/main/resources/application.yaml` 中对应配置块注释：
+    - 连接外部 Eureka 时按 `application.yaml` 中 Eureka 注释操作（注释 `@EnableEurekaServer`、改 `defaultZone`、注释 `spring-cloud-starter-netflix-eureka-server` 或取消 `eureka.client.jersey.enabled=false` 注释）。
+3. 如果使用 `mw-in-one` 中间件模拟平台, 用 `-Dmw.host=<平台IP>` 或环境变量 `MW_HOST=<平台IP>` 指定平台地址。
+4. Apollo 示例需先在Apollo配置中心发布 `appId=sample`、`cluster=default`、`namespace=application` 的配置，测试所用内容：
+
+```text
+prefix1.key1=hello-apollo
+prefix1.key2=world
+apollo.demo.value=hello-spring
+```
+
+## 2.执行中间件集成测试
+
+> 如果你嫌手工测试太麻烦, 可以在启动所有需要的中间件后 (也可以用mw-in-one中间件模拟平台), 按第二步方法执行集成测试
+
+- 执行: ./gradlew --no-daemon :sample:test --tests "*MiddlewareIntegrationTest" -PrunMiddlewareTests=true -PmwHost=192.168.177.10
+
+> -PrunMiddlewareTests=true: (关键) 开启中间件集成测试 (不加这个gradlew test不会启用中间件集成测试).
+> -PmwHost=192.168.177.10: 用这个参数指定mw-in-one中间件模拟平台的地址, 如果你是另外启动真实的中间件, 去application.yaml里手动配置正确的地址
+
+```
+为了实现 即使使用步骤一 (去掉相关注释, 开启部分中间件示例) 启动sample服务手动测试中间件示例 的情况下, gradlew test依然跳过中间件 (不然你只想测一个, build的时候会因为其他中间件没启动失败了).
+我们在中间件Configuration类上增加了`middleware.sample.enabled`开关 (缺省为true), 手动启动sample时, 中间件示例可用; 
+我们在test/resources/application.properties中设置middleware.sample.enabled=false, 因此对gradlew build/test来讲, 中间件测试是被关闭的.
+只有显式添加-PrunMiddlewareTests=true时才会执行 MiddlewareIntegrationTest (@Tag("middleware")), 该测试会在 `@SpringBootTest` properties 中开启上述开关.
+```
 
 <br>
 <br>

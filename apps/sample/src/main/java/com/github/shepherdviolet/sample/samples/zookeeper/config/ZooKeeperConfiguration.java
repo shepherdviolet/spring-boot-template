@@ -29,7 +29,7 @@ import java.util.concurrent.TimeUnit;
  * @author S.Violet
  */
 @Configuration
-@ConditionalOnProperty(name = "template.demo.middleware.enabled", havingValue = "true", matchIfMissing = true)
+@ConditionalOnProperty(name = "middleware.sample.enabled", havingValue = "true", matchIfMissing = true)
 @ComponentScan({
         "com.github.shepherdviolet.sample.samples.zookeeper.controller",
 })
